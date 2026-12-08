@@ -38,7 +38,7 @@ git clone https://github.com/hotosm/fAIr-models.git upstream/fAIr-models
 git -C upstream/fAIr-models checkout 93a233bfe4f3d9c86cf37c11036ec6e4ce9f4bdb
 ```
 
-GeoTrust imports the upstream serving code and never modifies it. `dinov3-hot` has no LICENSE file, so it is used from your own clone and not copied here.
+GeoTrust imports the upstream serving code and never modifies it. `dinov3-hot`'s README states Apache-2.0, but the repository has no LICENSE file; it is used from your own clone and not copied here. Check its terms yourself before use.
 
 ### 3. Model (220 MB, DINOv3 License)
 

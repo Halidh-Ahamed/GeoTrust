@@ -139,15 +139,16 @@ Datasets and model weights are **not** in this repository; scripts download them
 | HOT labels (OpenStreetMap) | ODbL 1.0 | © OpenStreetMap contributors |
 | `dinov3s_buildings.onnx` | DINOv3 License (Meta) | Siméoni et al. (2025), arXiv:2508.10104; text in `models/DINOv3_LICENSE.md` |
 | fAIr-models | AGPL-3.0 | Not copied or imported; only default parameter values reproduced |
-| dinov3-hot | No licence file at `dee030e` | Imported at run time from your own clone; never copied |
+| dinov3-hot | README states Apache-2.0; the repository has no LICENSE file (checked at `dee030e`). Licensing status not independently verified | Imported at run time from your own clone; never copied |
 
 **GeoTrust's licences:** original code (`src/`, `scripts/`, `tests/`) — **MIT** ([`LICENSE`](LICENSE)); paper,
 docs, reports and our own plots — **CC BY 4.0** ([`LICENSES/CC-BY-4.0.txt`](LICENSES/CC-BY-4.0.txt)). Third-party
-material keeps its own licence: two older figures show imagery (CC BY-SA 4.0 / CC BY 4.0 + ODbL), and result tables
-derived from the datasets carry the datasets' terms. Path-by-path map: [`LICENSING.md`](LICENSING.md).
+material keeps its own licence: two older figures show imagery (CC BY-SA 4.0 / CC BY 4.0 + ODbL). The per-prediction
+result tables are derived from SpaceNet and OpenStreetMap data; our MIT and CC BY 4.0 licences do not cover them and
+no additional licence is granted by us. Path-by-path map: [`LICENSING.md`](LICENSING.md).
 
-The 120 audit crop images are **not included** (withheld pending licence approval); the audit labels, key and
-results are.
+The 120 audit crop images and the Milestone 2 prediction outlines (`outputs/khartoum_predictions.geojson`) are
+**not included**; the audit labels, key and results are.
 
 ## Repository structure
 

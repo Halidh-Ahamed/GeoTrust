@@ -66,3 +66,6 @@ Share-alike applies only to *adapted material that we share*.
 - [C] Whether the ODbL on the OSM training labels carries over to the trained weights is legally unsettled. It doesn't affect evaluation use.
 - [C] Because of the AGPL-3.0 and no-licence code, our repo should **import** that code from a local clone, not copy it, unless we're willing to make our repo AGPL-3.0.
 - **DINOv3 credit line** for the README/report: "This work uses DINOv3 (Siméoni et al., 2025, arXiv:2508.10104) under the DINOv3 License, via the HOT fAIr `dinov3s-buildings` model."
+
+### Correction (2026-12-08, release preparation)
+The dinov3-hot repository's own README has a "License" section stating Apache-2.0; the repository still contains no LICENSE file (latest commit is `dee030e`) and GitHub detects no licence. Not independently verified. The table row above is kept as originally recorded.

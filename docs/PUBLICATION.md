@@ -25,7 +25,8 @@ Nothing has been pushed or published. The push happens only after Halidh's expli
 - No workload-reduction claim; no recommendation to auto-accept predictions.
 - Reproduce: `bash scripts/reproduce_m3.sh verify`.
 - Licences: code MIT; paper and docs CC BY 4.0; third-party-derived material under its own terms (`LICENSING.md`).
-- Not included: datasets, model weights, the 120 audit crop images.
+- Not included: datasets, model weights, the 120 audit crop images, the Milestone 2 prediction outlines (`outputs/khartoum_predictions.geojson`).
+- Per-prediction result tables are included for reproducibility; no additional licence is granted by us for them.
 
 ## Decisions taken (Halidh, 2026-12-08)
 

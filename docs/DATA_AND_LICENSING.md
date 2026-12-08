@@ -13,7 +13,7 @@ Source checks: `notes/licences_and_independence.md`.
 | `dinov3s_buildings.onnx` (DINOv3 encoder + HOT decoder) | DINOv3 License (Meta) | **No** (`models/*.onnx` gitignored) | Downloaded by the user, who must accept the DINOv3 License |
 | DINOv3 License text | Meta's licence document | Yes, unmodified: `models/DINOv3_LICENSE.md` | Kept intact for reference |
 | fAIr-models (`hotosm/fAIr-models`) | AGPL-3.0 | **No** | Only the catalogue default parameter values are reproduced (facts, with a source comment); no code is copied or imported |
-| dinov3-hot (`kshitijrajsharma/dinov3-hot`) | **No licence file** at `dee030e` (the fAIr README describes it as Apache-2.0) | **No** (`upstream/` gitignored) | Imported at run time from the user's own clone; never copied |
+| dinov3-hot (`kshitijrajsharma/dinov3-hot`) | Its README states **Apache-2.0**, but the repository contains **no LICENSE file** (checked at `dee030e`, still the latest commit); GitHub detects no licence. fAIr's model README credits the recipe to `dinov3-hot-ablation` under Apache-2.0. Not independently verified | **No** (`upstream/` gitignored) | Imported at run time from the user's own clone; never copied |
 | Python libraries | Various permissive licences | No (installed from `requirements-lock.txt`) | Dependencies |
 
 ## 2. Material in this repository derived from third-party data
@@ -23,7 +23,8 @@ Source checks: `notes/licences_and_independence.md`.
 | `outputs/m3/audit/crops/*.png` (120) | SpaceNet imagery (K, P) and OpenAerialMap imagery (HOT) + our predicted outline | K/P and Tajikistan crops: **CC BY-SA 4.0**; other HOT crops: **CC BY 4.0** | **Withheld from the public repository** pending Halidh's decision (§5); kept locally, gitignored |
 | `outputs/figures/overlay_examples.png` (Milestone 2) | SpaceNet imagery and labels | **CC BY-SA 4.0** | Historical record, unchanged |
 | `outputs/m3/figures/hot_peru_label_check.png` | OpenAerialMap imagery (Peru, CONIDA) + OSM outlines | Imagery **CC BY 4.0** (per-image licence checked); outlines **ODbL**, © OpenStreetMap contributors | Diagnostic figure |
-| `outputs/khartoum_predictions.geojson`, `outputs/m3/*/per_prediction.csv` | Model predictions on SpaceNet / HOT imagery, matched to reference labels | Safest reading: **CC BY-SA 4.0** for SpaceNet-derived rows; ODbL attribution for HOT-derived match results | Predictions from CC BY-SA imagery are a grey area; release them under CC BY-SA 4.0 to be safe |
+| `outputs/m3/*/per_prediction.csv`, Milestone 2 per-prediction tables, `units.csv` files | Model outputs on SpaceNet / HOT imagery, matched to reference labels (no geometry) | **No additional licence is granted by us**; source terms apply (see `LICENSING.md`) | Kept for reproducibility; legal status uncertain and not resolved |
+| `outputs/khartoum_predictions.geojson` | Predicted outlines on SpaceNet imagery | Would be CC BY-SA 4.0 | **Not in the public repository** (kept locally) |
 | Result numbers (ECE, AUROC, tables), report and paper text, `docs/figures/*` | Our analysis | Not adapted third-party material (facts and our own text/plots) | `docs/figures` show no imagery |
 
 **Required attribution text** (wherever the material above is shared):
@@ -44,14 +45,14 @@ Source checks: `notes/licences_and_independence.md`.
 - **What we wrote:** `src/hcal/*`, `scripts/*`, `tests/*`. These contain our own code only.
 - **fAIr-models (AGPL-3.0):** not copied, not imported. We reproduce nine numeric default parameter values with a
   source comment. Parameter values are facts, not copyrightable expression, so AGPL obligations do not attach.
-- **dinov3-hot (no licence file):** imported at run time from a separate clone the user makes; no file or function
+- **dinov3-hot (README states Apache-2.0; no LICENSE file):** imported at run time from a separate clone the user makes; no file or function
   body is copied into this repository. Importing an unlicensed package does not make our source a copy of it.
 - **Model weights:** not distributed; the user downloads them and accepts the DINOv3 License.
 
 **Conclusion:** our original code can be released under a licence of our choosing. **Remaining risk:** anyone who
-*runs inference* needs a clone of dinov3-hot, which has no licence file, so their right to use it is unclear. That
-affects users, not our licence choice. The remedy is to ask the dinov3-hot author to add the licence that the fAIr
-README mentions (a human action; not done). Re-running the analyses from the committed per-polygon tables does not
+*runs inference* needs a clone of dinov3-hot. Its README states Apache-2.0 but the repository has no LICENSE file, so users rely on
+the author's README statement; we have not independently verified its licensing. That affects users, not our
+licence choice. The remedy is to ask the dinov3-hot author to add a LICENSE file (a human action; not done). Re-running the analyses from the committed per-polygon tables does not
 need dinov3-hot at all.
 
 ## 4. Licences applied (2026-12-08, Halidh's decision)
@@ -65,8 +66,9 @@ need dinov3-hot at all.
   dinov3-hot, the model and the datasets are not relicensed and are not included.
 
 **Remaining uncertainty (flagged, not blocking the code licence):** whether per-polygon result tables computed from
-SpaceNet imagery or against OSM labels count as adapted material / a derivative database. `LICENSING.md` applies
-the conservative reading (CC BY-SA 4.0 for SpaceNet-derived, ODbL for OSM-derived).
+SpaceNet imagery or against OSM labels count as adapted material / a derivative database, and whether CC BY-SA 4.0
+and ODbL obligations can both be met for the HOT table. This is not resolved. We grant no additional licence for
+these tables; reusers must follow the source terms (`LICENSING.md`).
 
 ## 5. Audit crops: licence verification (2026-12-08)
 

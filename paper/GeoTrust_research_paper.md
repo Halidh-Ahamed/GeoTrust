@@ -4,7 +4,7 @@
 
 **Status:** research report, not peer reviewed. Version of 2026-12-08, repository tag `m3-complete`.
 
-**Licence:** this paper is licensed under CC BY 4.0. Code: MIT. Third-party data keep their own licences (see `LICENSING.md`).
+**Licence:** this paper is licensed under CC BY 4.0. Code: MIT. Third-party data and data-derived result tables keep their source terms; no additional licence is granted by us for them (see `LICENSING.md`).
 
 **Pre-registration:** `notes/m3_preregistration.md` (SHA-256 `2bfc1e99…0432f0e4`) and Amendment 01 `notes/m3_amendment_01.md` (SHA-256 `606dc2e5…3f031668f`), both frozen before any outcome analysis and unchanged since.
 
@@ -277,7 +277,7 @@ Zadrozny, B., & Elkan, C. (2002). Transforming classifier scores into accurate m
 **Software and data sources (not peer-reviewed literature)**
 
 - HOT fAIr models: https://github.com/hotosm/fAIr-models (AGPL-3.0), commit `93a233b`.
-- dinov3-hot recipe code: https://github.com/kshitijrajsharma/dinov3-hot, commit `dee030e` (no licence file at that commit).
+- dinov3-hot recipe code: https://github.com/kshitijrajsharma/dinov3-hot, commit `dee030e` (README states Apache-2.0; no LICENSE file in the repository).
 - Model weights: https://huggingface.co/kshitijrajsharma/dinov3-hot-buildings (DINOv3 License).
 - HOT training/test data: https://huggingface.co/datasets/hotosm/vhr-building-segmentation (imagery CC BY 4.0 via OpenAerialMap; labels ODbL, © OpenStreetMap contributors).
 - SpaceNet 2: https://spacenet.ai/spacenet-buildings-dataset-v2/ (CC BY-SA 4.0).

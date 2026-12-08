@@ -24,3 +24,6 @@ outputs/m3/audit/crops/*.png
 
 # Local-only backup of the pre-rewrite git history (never pushed)
 archive/
+
+# Milestone 2 prediction outlines on SpaceNet imagery: kept locally, not published
+outputs/khartoum_predictions.geojson
