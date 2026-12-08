@@ -80,7 +80,9 @@ Inference is deterministic. Re-running Paris on 2026-12-08 reproduced `per_predi
                                                         # per-project breakdown, label-offset diagnostic
 ```
 
-## Human audit (single rater)
+## Human audit (single rater): completed 2026-12-08
+
+The preserved labels (`labels_R1_original.csv`, read-only, SHA-256 `16c47daa…dc0bb`) are re-analysed by `reproduce_m3.sh` on every run, and the results are checked against the manifest. The steps below are how it was originally done.
 
 The audit crops were drawn once with seed 42, and `scripts/m3_audit_sheet.py` must **not** be re-run, because that would regenerate them.
 

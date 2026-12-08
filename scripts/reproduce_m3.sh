@@ -63,6 +63,12 @@ for st in $SUPP $( [ "$SUPP" = iou ] && echo lopo perproject ); do
   $PY -W ignore scripts/m3_supplementary.py "$st" > "outputs/m3/logs/repro_supplementary_$st.log" 2>&1
 done
 
+if [ -f outputs/m3/audit/labels_R1_original.csv ]; then
+  echo "-- audit (single rater): re-analyse the preserved, read-only labels"
+  $PY -W ignore scripts/m3_audit_finish.py outputs/m3/audit/labels_R1_original.csv > outputs/m3/logs/repro_audit.log 2>&1
+  $PY -W ignore scripts/m3_audit_breakdown.py > /dev/null
+fi
+
 echo "== 5. Compare with manifest"
 shasum -a 256 -c outputs/m3/MANIFEST.sha256
 echo "All checks passed."

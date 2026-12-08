@@ -1,0 +1,91 @@
+{
+  "design": "single-rater fallback (Amendment 01 \u00a77a); inter-rater reliability not estimable",
+  "n_crops": 120,
+  "n_cant_tell": 14,
+  "share_cant_tell": 0.1167,
+  "n_used_for_kappa": 106,
+  "primary_kappa_geometry_vs_R1": {
+    "kappa": 0.4445,
+    "ci95": [
+      0.3201,
+      0.56
+    ],
+    "raw_agreement": 0.6321
+  },
+  "sensitivity_cant_tell_as_disagreement": {
+    "kappa": 0.374,
+    "ci95": [
+      0.2674,
+      0.4777
+    ]
+  },
+  "inter_rater_kappa": "not estimable: single-rater fallback, no second rater",
+  "per_dataset_descriptive": {
+    "hot": {
+      "n": 40,
+      "n_cant_tell": 11,
+      "share_cant_tell": 0.275,
+      "kappa": 0.4831,
+      "agreement": 0.6552
+    },
+    "khartoum": {
+      "n": 40,
+      "n_cant_tell": 3,
+      "share_cant_tell": 0.075,
+      "kappa": 0.5478,
+      "agreement": 0.7027
+    },
+    "paris": {
+      "n": 40,
+      "n_cant_tell": 0,
+      "share_cant_tell": 0.0,
+      "kappa": 0.3233,
+      "agreement": 0.55
+    }
+  },
+  "datasets_flagged_over_30pct_cant_tell": [],
+  "confusion_matrix": {
+    "geometry:accept": {
+      "R1:accept": 34,
+      "R1:edit": 3,
+      "R1:delete": 0,
+      "R1:cant_tell": 3
+    },
+    "geometry:edit": {
+      "R1:accept": 14,
+      "R1:edit": 18,
+      "R1:delete": 3,
+      "R1:cant_tell": 5
+    },
+    "geometry:delete": {
+      "R1:accept": 3,
+      "R1:edit": 16,
+      "R1:delete": 15,
+      "R1:cant_tell": 6
+    }
+  },
+  "cant_tell_by_dataset_and_category": {
+    "hot": {
+      "background": 4,
+      "correct": 3,
+      "fragment_or_merge": 4
+    },
+    "khartoum": {
+      "background": 2,
+      "correct": 0,
+      "fragment_or_merge": 1
+    },
+    "paris": {
+      "background": 0,
+      "correct": 0,
+      "fragment_or_merge": 0
+    }
+  },
+  "threshold_stability": {
+    "max_fraction_changing_any_region": 0.1299,
+    "below_15pct": true
+  },
+  "S3_verdict": "FAIL (single rater)",
+  "note": "kappa is design-balanced (40 crops per category and per dataset), not population-weighted.",
+  "labels_sha256": "16c47daa57d260b3b880238843ee8e8a865a3e78938e37708e9be12d683dc0bb"
+}

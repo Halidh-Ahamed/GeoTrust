@@ -1,6 +1,6 @@
 # Milestone 3: Does confidence calibration transfer across regions?
 
-**Status (2026-12-08): all technical analyses are complete. The human audit (criterion S3) is NOT complete.** It is waiting for Halidh to label 120 crops. Milestone 3 is not finished until that is done.
+**Status (2026-12-08): Milestone 3 is complete.** All pre-registered analyses are done, including the single-rater human audit (S3), which Halidh labelled on 2026-12-08.
 
 - **Model:** HOT fAIr `dinov3s-buildings`, ONNX on CPU, with the catalogue default parameters. Independent of fAIr, with no upstream changes. Model SHA-256 re-verified: `9a28e284…9e043`.
 - **Pre-registration:** `notes/m3_preregistration.md`, SHA-256 `2bfc1e99c…0432f0e4`. Re-verified, unchanged.
@@ -31,7 +31,7 @@
 | P5: lowest-confidence-first beats random | Confirmatory | **Pass** (simulated error discovery only) |
 | S1: other transfers and HOT | Exploratory, descriptive | See §4.1–4.2. Strongly direction- and project-dependent. |
 | S2: fragment-or-merge vs background separation | Exploratory | **Pass**. All CI lower bounds > 0.5; weak on HOT. |
-| S3: categories reliable enough to stand for mapper actions | Exploratory | **PENDING the human audit.** Its threshold-stability part is met (max 13.0 % < 15 %). |
+| S3: categories reliable enough to stand for mapper actions | Exploratory, single rater | **Fail**. κ 0.44 [0.32, 0.56] is below 0.6. Threshold stability was met (13.0 % < 15 %). |
 | S4: Mozambique vs HOT | Exploratory | **Flagged**. Mozambique weakens the HOT transfer conclusion. |
 
 ## 1. Data
@@ -218,12 +218,12 @@ This was **not** corrected in any analysis, because that would be an unregistere
 - **Flag:** K→H looks well calibrated pooled (0.034), but K→M is 0.087 and H→M is 0.150. The HOT transfer conclusion is weakened, consistent with §4.5.
 - Temperature scaling looks excellent on M (0.006) only because its single parameter happens to suit a base rate near 0.5. This is not evidence for temperature scaling.
 
-## 5. Human audit (single-rater fallback): PENDING
+## 5. Human audit (single-rater fallback): completed
 
 **Protocol (Amendment 01 §7a).** Halidh declared the single-rater fallback on 2026-12-08 at 10:04 UTC (`outputs/m3/audit/raters.txt`).
 - **There is no second rater, so no inter-rater κ will be reported.**
-- S3 will use κ(geometric category → action, Halidh's label), with "can't tell" excluded and a worst-case sensitivity check.
-- S3 is "not assessable" if more than 20 % of crops are "can't tell".
+- S3 uses κ(geometric category → action, Halidh's label), with "can't tell" excluded and a worst-case sensitivity check.
+- S3 would be "not assessable" if more than 20 % of crops were "can't tell". The actual figure is 11.7 %, so S3 is assessable.
 
 **Sample:** 120 crops: 40 per action category, 40 per dataset (Khartoum, Paris, HOT), with HOT spread over its 5 projects.
 
@@ -243,8 +243,48 @@ It was tested only on synthetic data in a temporary folder (`tests/test_audit_fi
 **Key-blindness record.** `audit_key.csv` was written by the sheet generator and has not been opened. The one exception: its header line (column names only, no rows) was printed once to check the finish script's column names. No crop's category has been seen. The generator printed only the planned 40/40/40 composition table.
 
 <!-- AUDIT_RESULTS_START -->
-**Not yet available.** Waiting for Halidh's labels. No human labels or agreement statistics exist yet.
+**Status: completed (single rater).** Labels file SHA-256 `16c47daa57d260b3b880238843ee8e8a865a3e78938e37708e9be12d683dc0bb` was recorded in `outputs/m3/audit/label_hashes.txt`
+before the answer key was opened. The original file is kept read-only as `labels_R1_original.csv`.
+
+- Design: single-rater fallback (declared by Halidh 2026-12-08 10:04 UTC). **No inter-rater κ exists.**
+- "Can't tell": 14 of 120 (11.7%). κ uses the other 106.
+- **Primary S3 κ (geometric category → action vs Halidh): 0.4445**, 95 % CI [0.3201, 0.56]. Raw agreement 63.2%.
+- Sensitivity ("can't tell" counted as disagreement): κ 0.374, CI [0.2674, 0.4777].
+- Threshold stability: max 13.0% of polygons change category (< 15 %: True).
+- **S3 verdict: FAIL (single rater).**
+- Datasets flagged for > 30 % "can't tell": none.
+
+| Dataset | Crops | Can't tell | κ (descriptive) | Agreement |
+|---|---|---|---|---|
+| HOT clean five | 40 | 11 | 0.4831 | 0.6552 |
+| Khartoum | 40 | 3 | 0.5478 | 0.7027 |
+| Paris | 40 | 0 | 0.3233 | 0.55 |
+
+Confusion matrix (rows = geometric category mapped to an action; columns = Halidh's label):
+
+| | R1:accept | R1:edit | R1:delete | R1:cant_tell |
+|---|---|---|---|---|
+| geometry:accept | 34 | 3 | 0 | 3 |
+| geometry:edit | 14 | 18 | 3 | 5 |
+| geometry:delete | 3 | 16 | 15 | 6 |
+
+κ here is design-balanced (40 crops per category and per dataset), not weighted to how common each category
+is. With a single rater, disagreement can come from the geometric rule, from OSM/SpaceNet label errors, or from
+the rater; these cannot be separated.
 <!-- AUDIT_RESULTS_END -->
+
+### 5.1 What the audit shows
+
+The disagreement patterns below are exploratory and post hoc (`scripts/m3_audit_breakdown.py` → `outputs/m3/audit/audit_breakdown.md`).
+
+- **"Correct" holds up well.** Of 37 crops the geometry called correct and Halidh could judge, 34 were labelled *accept* (92 %).
+- **"Background" is the weakest category.** Of 34 judgeable crops the geometry called background (false alarm), Halidh labelled only 15 *delete*. Another 16 were labelled *edit*: Halidh saw a real building that the outline covered badly.
+  - This is most marked in Paris (8 of 13).
+  - The likely cause is that the < 20 %-overlap rule also catches badly drawn predictions on real buildings, and buildings missing from the reference labels.
+  - This is a hypothesis; with one rater it cannot be separated from rater error.
+- **"Fragment" is often acceptable to a human.** Of 35 judgeable crops the geometry called fragment or merge, 14 were labelled *accept*. These were 10 of the 30 judgeable fragments and 4 of the 5 judgeable merges. The IoU < 0.5 rule is stricter than a mapper's sense of "good enough".
+- **HOT Peru:** Halidh marked all 8 Peru crops "can't tell". These account for most of HOT's 11 "can't tell". Peru is also the project with the large label offset (§4.6). The audit therefore does not test the offset hypothesis; it shows Peru's imagery is also hard for a human to judge at this crop size.
+- **Bottom line for S3:** the three geometric categories are **not reliable enough to stand in for mapper actions** on their own (κ 0.44, single rater). "Correct" is trustworthy; "background" should not be read as "delete" without a human look.
 
 ## 6. Verification and reproducibility
 
@@ -253,7 +293,7 @@ It was tested only on synthetic data in a temporary folder (`tests/test_audit_fi
 - **Re-run:** all five analysis stages (check, transfer, few-shot, review, categories) were run a second time from the current code. **All 13 result files came out byte-for-byte identical** (`transfer.json`, `fewshot_records.csv`, `review.json`, `categories.json`, the separation check and the others). The results are deterministic and reproducible.
 - **Consistency:** the IoU 0.5 rows of the supplementary analysis reproduce the main transfer results exactly.
 - **Inference:** Paris inference was re-run end to end. `per_prediction.csv`, `units.csv`, `metrics.json`, all 100 prediction GeoJSONs and all 100 probability maps were byte-identical. Only the timings differed, and the original timing log was kept. Khartoum reproduces Milestone 2 exactly.
-- **One command:** `bash scripts/reproduce_m3.sh verify` re-checks the frozen hashes, runs the tests, re-runs every analysis and checks all 26 result files against `outputs/m3/MANIFEST.sha256`. `full` mode also rebuilds data and inference. See `REPRODUCE.md`.
+- **One command:** `bash scripts/reproduce_m3.sh verify` re-checks the frozen hashes, runs the tests, re-runs every analysis and re-analyses the preserved audit labels and checks all 30 result files against `outputs/m3/MANIFEST.sha256`. `full` mode also rebuilds data and inference. See `REPRODUCE.md`.
 
 ## 7. Limitations and honest notes
 
@@ -273,7 +313,7 @@ It was tested only on synthetic data in a temporary folder (`tests/test_audit_fi
 
 ## 8. Decisions that need Halidh's judgement
 
-1. **Required:** label the 120 audit crops (§5). This is the only step blocking completion.
+1. **Done:** the 120 audit crops were labelled by Halidh (single rater) on 2026-12-08.
 2. **Optional:** whether to add a dated Amendment 02 for a *pre-declared* HOT sensitivity analysis (for example, excluding Peru, or correcting its offset).
    - Without it, Peru stays in, as registered.
    - Any such analysis would be clearly labelled post hoc, because the offset was found after results were seen.
@@ -300,6 +340,7 @@ It was tested only on synthetic data in a temporary folder (`tests/test_audit_fi
   - `scripts/m3_audit_sheet.py`
   - `scripts/m3_audit_labeler.py`
   - `scripts/m3_audit_finish.py`
+  - `scripts/m3_audit_breakdown.py`
   - `scripts/reproduce_m3.sh`
 - **Data:**
   - `data/paris/`
@@ -308,7 +349,7 @@ It was tested only on synthetic data in a temporary folder (`tests/test_audit_fi
   - `outputs/m3/{khartoum,paris,hot,mozambique}/`
   - `outputs/m3/experiments/` (separation check, transfer, few-shot, review, categories, supplementary, HOT shift diagnostic, partition options, pre-amendment script copy)
   - `outputs/m3/figures/`
-  - `outputs/m3/audit/` (`LABEL_HERE.html`, `README_AUDIT.txt`, crops, key, raters, hashes)
+  - `outputs/m3/audit/` (`LABEL_HERE.html`, `README_AUDIT.txt`, crops, key, raters, hashes, `labels_R1_original.csv` (read-only), `audit_results.json/.md`, `audit_breakdown.md`)
   - `outputs/m3/logs/`
 - `REPORT_milestone3.md`
 - **Release:**

@@ -6,7 +6,7 @@ GeoTrust is an independent student research project (B.Tech AI & DS, ₹0 budget
 
 It uses HOT fAIr's public `dinov3s-buildings` model as is. **No model training, no changes to HOT/fAIr code, no paid services.**
 
-> **Status (2026-12-08):** Milestones 2 and 3 are complete except for one human step. The Milestone 3 human audit (120 crops, single rater) is waiting for labels. Until it is done, criterion S3 is reported as *pending*. See [`REPORT_milestone3.md`](REPORT_milestone3.md) §5.
+> **Status (2026-12-08):** Milestones 2 and 3 are complete, including the single-rater human audit. See [`REPORT_milestone3.md`](REPORT_milestone3.md).
 
 ## Key findings
 
@@ -25,7 +25,7 @@ It uses HOT fAIr's public `dinov3s-buildings` model as is. **No model training, 
 | P4: an 11-feature model ranks errors better than raw confidence | **No evidence**. Significantly worse. |
 | P5: lowest-confidence-first finds errors faster than random | **Pass** (simulation only) |
 | S2: error types separable by confidence | Pass (exploratory) |
-| S3: geometric error categories match a human's judgement | **Pending the human audit** |
+| S3: geometric error categories match a human's judgement | **Fail** (single rater). κ 0.44 [0.32, 0.56]. "Correct" is reliable; "background" often isn't. |
 | S4: Mozambique check | Weakens the HOT transfer conclusion |
 
 **Unexpected finding.** In one HOT project (Peru), OSM labels are offset from the imagery by at least about 12 m. Pooled HOT calibration hides large per-project miscalibration.
@@ -50,7 +50,7 @@ tests/                     unit tests (matching rules, metrics, audit pipeline o
 outputs/                   Milestone 2 outputs (top level, frozen) and Milestone 3 outputs (outputs/m3/)
   m3/experiments/          all result tables (JSON/CSV) and the separation check
   m3/figures/              reliability diagrams, few-shot curves, review curves, label-offset check
-  m3/audit/                blind audit: LABEL_HERE.html, crops, protocol files
+  m3/audit/                blind audit: crops, labelling page, preserved labels, key, results
   m3/MANIFEST.sha256       hashes of every result file, checked by scripts/reproduce_m3.sh
 data/, models/, upstream/  downloaded inputs (not redistributed; see REPRODUCE.md)
 ```

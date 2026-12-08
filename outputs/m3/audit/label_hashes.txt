@@ -1,1 +1,2 @@
 # SHA-256 of each returned label file, recorded BEFORE the key is joined (Amendment 01 §7a)
+labels_R1.csv  sha256=16c47daa57d260b3b880238843ee8e8a865a3e78938e37708e9be12d683dc0bb  source=labels_R1.csv  recorded=2026-12-08T11:06:13+00:00  (hashed before audit_key.csv was opened)

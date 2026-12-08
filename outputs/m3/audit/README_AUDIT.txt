@@ -1,4 +1,7 @@
-HOW TO DO THE AUDIT (about 20-30 minutes)
+STATUS: COMPLETED 2026-12-08 (single rater, Halidh). Labels: labels_R1_original.csv (read-only).
+SHA-256 is in label_hashes.txt. Results: audit_results.md and audit_breakdown.md.
+
+HOW THE AUDIT WAS DONE (about 20-30 minutes)
 
 1. Double-click LABEL_HERE.html (in this folder). It opens in your web browser.
 2. For each picture, press 1 (Accept), 2 (Edit), 3 (Delete) or 4 (Can't tell). It moves on by itself.
