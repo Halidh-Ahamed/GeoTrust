@@ -21,3 +21,6 @@ outputs/m3/audit/unused_grid_sheets/
 
 # Audit crops withheld from the public repository pending licence approval (kept locally)
 outputs/m3/audit/crops/*.png
+
+# Local-only backup of the pre-rewrite git history (never pushed)
+archive/
