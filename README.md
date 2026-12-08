@@ -141,9 +141,13 @@ Datasets and model weights are **not** in this repository; scripts download them
 | fAIr-models | AGPL-3.0 | Not copied or imported; only default parameter values reproduced |
 | dinov3-hot | No licence file at `dee030e` | Imported at run time from your own clone; never copied |
 
-Audit crops and two older figures show third-party imagery and keep its licence (CC BY-SA 4.0 / CC BY 4.0).
-**Licence for GeoTrust's own code and text: not yet chosen** (recommendation in
-[`docs/DATA_AND_LICENSING.md`](docs/DATA_AND_LICENSING.md)).
+**GeoTrust's licences:** original code (`src/`, `scripts/`, `tests/`) — **MIT** ([`LICENSE`](LICENSE)); paper,
+docs, reports and our own plots — **CC BY 4.0** ([`LICENSES/CC-BY-4.0.txt`](LICENSES/CC-BY-4.0.txt)). Third-party
+material keeps its own licence: two older figures show imagery (CC BY-SA 4.0 / CC BY 4.0 + ODbL), and result tables
+derived from the datasets carry the datasets' terms. Path-by-path map: [`LICENSING.md`](LICENSING.md).
+
+The 120 audit crop images are **not included** (withheld pending licence approval); the audit labels, key and
+results are.
 
 ## Repository structure
 

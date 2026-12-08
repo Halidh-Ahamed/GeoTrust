@@ -1,8 +1,8 @@
 # Publication checklist and release text
 
-Nothing here has been published. Every step below needs Halidh's explicit go-ahead.
+Nothing has been pushed or published. The push happens only after Halidh's explicit final approval.
 
-## Repository description (GitHub "About", ≤ 350 characters)
+## Repository description (GitHub "About")
 
 > Pre-registered evaluation of confidence calibration, cross-region transfer and human review prioritisation for
 > HOT fAIr's building-mapping model (Khartoum, Paris, HOT projects). Includes negative results and a single-rater
@@ -13,7 +13,7 @@ Nothing here has been published. Every step below needs Halidh's explicit go-ahe
 `calibration` `building-extraction` `humanitarian-mapping` `openstreetmap` `remote-sensing` `geoai`
 `spatial-cross-validation` `human-in-the-loop` `preregistration` `reproducible-research`
 
-## Release notes draft (tag `m3-complete`, or a new tag after the release commit)
+## Release notes draft
 
 **GeoTrust — Milestone 3 research release**
 
@@ -24,24 +24,26 @@ Nothing here has been published. Every step below needs Halidh's explicit go-ahe
 - Single-rater audit: κ 0.4445 [0.3201, 0.56], S3 fail. No inter-rater κ.
 - No workload-reduction claim; no recommendation to auto-accept predictions.
 - Reproduce: `bash scripts/reproduce_m3.sh verify`.
-- Datasets and model weights are not included; see `REPRODUCE.md` and `docs/DATA_AND_LICENSING.md`.
+- Licences: code MIT; paper and docs CC BY 4.0; third-party-derived material under its own terms (`LICENSING.md`).
+- Not included: datasets, model weights, the 120 audit crop images.
 
-## Before pushing (decisions for Halidh)
+## Decisions taken (Halidh, 2026-12-08)
 
-1. **Licence.** Choose MIT or Apache-2.0 for code (and optionally CC BY 4.0 for text). See
-   `docs/DATA_AND_LICENSING.md` §4. Then add `LICENSE` and the `license:` field in `CITATION.cff`.
-2. **Commit e-mail.** All commits carry the author's personal Gmail address. GitHub shows it publicly. To hide it,
-   rewrite the author e-mail to a GitHub `…@users.noreply.github.com` address before the first push (rewrites
-   commit IDs; tags must be re-pointed). Not done.
-3. **Author name in `CITATION.cff`.** Confirm the given/family name split.
-4. **Third-party imagery in the repo.** 120 audit crops and two older figures show SpaceNet (CC BY-SA 4.0) and
-   OpenAerialMap (CC BY 4.0) imagery, with attribution files. Keep (recommended: needed for re-auditing) or remove
-   before publishing.
-5. **Visibility.** Public or private repository.
+| Item | Decision | Status |
+|---|---|---|
+| Code licence | MIT, only for our original code | Applied (`LICENSE`), after checking no upstream code is copied |
+| Docs/paper licence | CC BY 4.0 where legally possible | Applied (`LICENSES/CC-BY-4.0.txt`, `LICENSING.md`) |
+| Commit e-mail | GitHub noreply address before first push | Needs the exact noreply address; history rewrite prepared |
+| Citation name | Given names "Halidh Ahamed", family name "M" | Applied in `CITATION.cff`, paper, `LICENSE`, README |
+| Audit crops | Not public until licence findings are approved | Removed from the tracked files; kept locally; will be absent from rewritten history |
+| Visibility | Public | Prepared |
 
-## Checks already done
+## History rewrite (to run once the noreply address is known)
 
-- No API keys, tokens, passwords or `.env` files in tracked files.
-- No local home-directory paths in tracked files (four logs redacted).
-- `data/`, `models/*.onnx`, `upstream/`, raw prediction maps and the 14 MB labelling page are gitignored.
-- Tracked content ≈ 28 MB; `.git` ≈ 18 MB; largest file 2.6 MB. No Git LFS needed.
+All four commits and both tags are rewritten so that the public history:
+- uses `Halidh Ahamed M <noreply address>` as author, committer and tagger;
+- contains no audit crop image in any commit;
+- contains no local home-directory path in any old log file.
+
+File contents of every commit otherwise stay identical. The original history is kept locally (a git bundle and
+`refs/original-history/*` refs) and is never pushed. Only `main` and the two rewritten tags are pushed.

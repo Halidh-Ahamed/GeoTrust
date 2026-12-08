@@ -18,3 +18,6 @@ outputs/m3/*/predictions/
 # Audit page embeds the 120 crops (14 MB); the crops themselves are kept
 outputs/m3/audit/LABEL_HERE.html
 outputs/m3/audit/unused_grid_sheets/
+
+# Audit crops withheld from the public repository pending licence approval (kept locally)
+outputs/m3/audit/crops/*.png

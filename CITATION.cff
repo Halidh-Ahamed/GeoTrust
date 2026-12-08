@@ -6,6 +6,9 @@ authors:
   - given-names: "Halidh Ahamed"
     family-names: "M"
 version: "m3-complete"
+license:
+  - MIT
+  - CC-BY-4.0
 date-released: "2026-12-08"
 abstract: >-
   A pre-registered, spatially separated evaluation of whether the per-polygon confidence of HOT fAIr's

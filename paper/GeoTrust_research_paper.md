@@ -4,6 +4,8 @@
 
 **Status:** research report, not peer reviewed. Version of 2026-12-08, repository tag `m3-complete`.
 
+**Licence:** this paper is licensed under CC BY 4.0. Code: MIT. Third-party data keep their own licences (see `LICENSING.md`).
+
 **Pre-registration:** `notes/m3_preregistration.md` (SHA-256 `2bfc1e99…0432f0e4`) and Amendment 01 `notes/m3_amendment_01.md` (SHA-256 `606dc2e5…3f031668f`), both frozen before any outcome analysis and unchanged since.
 
 ---

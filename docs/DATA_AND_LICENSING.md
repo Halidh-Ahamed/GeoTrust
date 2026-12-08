@@ -8,7 +8,7 @@ Source checks: `notes/licences_and_independence.md`.
 | Component | Licence | In this repository? | How it is used |
 |---|---|---|---|
 | SpaceNet 2 imagery and labels (Khartoum AOI_5, Paris AOI_3) | CC BY-SA 4.0, © SpaceNet Partners | **No** (`data/` is gitignored) | Downloaded by `scripts/m3_download_spacenet.py` |
-| HOT `vhr-building-segmentation` imagery (OpenAerialMap) | CC BY 4.0 | **No** | Downloaded by `scripts/m3_download_hot.py` |
+| HOT `vhr-building-segmentation` imagery (OpenAerialMap) | Dataset card: CC BY 4.0 (+ ODbL for labels). **Per-image OAM licences (checked 2026-12-08): Peru, Eswatini, Japan, Philippines, Mozambique CC BY 4.0; Tajikistan CC BY-SA 4.0** | **No** | Downloaded by `scripts/m3_download_hot.py` |
 | HOT reference labels (OpenStreetMap) | ODbL 1.0, © OpenStreetMap contributors | **No** | Downloaded with the HOT archives |
 | `dinov3s_buildings.onnx` (DINOv3 encoder + HOT decoder) | DINOv3 License (Meta) | **No** (`models/*.onnx` gitignored) | Downloaded by the user, who must accept the DINOv3 License |
 | DINOv3 License text | Meta's licence document | Yes, unmodified: `models/DINOv3_LICENSE.md` | Kept intact for reference |
@@ -20,9 +20,9 @@ Source checks: `notes/licences_and_independence.md`.
 
 | Material | Derived from | Licence that applies to it | Notes |
 |---|---|---|---|
-| `outputs/m3/audit/crops/*.png` (120) | SpaceNet imagery (K, P) and OpenAerialMap imagery (HOT) + our predicted outline | K/P crops: **CC BY-SA 4.0** (share-alike); HOT crops: **CC BY 4.0** | Needed to re-audit; attribution in `outputs/m3/audit/crops/ATTRIBUTION.md` |
+| `outputs/m3/audit/crops/*.png` (120) | SpaceNet imagery (K, P) and OpenAerialMap imagery (HOT) + our predicted outline | K/P and Tajikistan crops: **CC BY-SA 4.0**; other HOT crops: **CC BY 4.0** | **Withheld from the public repository** pending Halidh's decision (§5); kept locally, gitignored |
 | `outputs/figures/overlay_examples.png` (Milestone 2) | SpaceNet imagery and labels | **CC BY-SA 4.0** | Historical record, unchanged |
-| `outputs/m3/figures/hot_peru_label_check.png` | OpenAerialMap imagery + OSM outlines | Imagery **CC BY 4.0**; outlines **ODbL**, © OpenStreetMap contributors | Diagnostic figure |
+| `outputs/m3/figures/hot_peru_label_check.png` | OpenAerialMap imagery (Peru, CONIDA) + OSM outlines | Imagery **CC BY 4.0** (per-image licence checked); outlines **ODbL**, © OpenStreetMap contributors | Diagnostic figure |
 | `outputs/khartoum_predictions.geojson`, `outputs/m3/*/per_prediction.csv` | Model predictions on SpaceNet / HOT imagery, matched to reference labels | Safest reading: **CC BY-SA 4.0** for SpaceNet-derived rows; ODbL attribution for HOT-derived match results | Predictions from CC BY-SA imagery are a grey area; release them under CC BY-SA 4.0 to be safe |
 | Result numbers (ECE, AUROC, tables), report and paper text, `docs/figures/*` | Our analysis | Not adapted third-party material (facts and our own text/plots) | `docs/figures` show no imagery |
 
@@ -33,8 +33,8 @@ Source checks: `notes/licences_and_independence.md`.
 > per-band 2–98 % percentile stretch; cropped; predicted outlines drawn. Citation: Van Etten, Lindenbaum & Bacastow
 > (2018), arXiv:1807.01232.
 >
-> HOT imagery: OpenAerialMap contributors via `hotosm/vhr-building-segmentation`, CC BY 4.0. Building labels:
-> © OpenStreetMap contributors, ODbL 1.0.
+> HOT imagery: Open Imagery Network / OpenAerialMap contributors via `hotosm/vhr-building-segmentation`; per-image
+> licences CC BY 4.0 (Tajikistan: CC BY-SA 4.0). Building labels: © OpenStreetMap contributors, ODbL 1.0.
 >
 > Model: HOT fAIr `dinov3s-buildings`, which uses DINOv3 (Siméoni et al., 2025, arXiv:2508.10104) under the
 > DINOv3 License.
@@ -54,25 +54,42 @@ affects users, not our licence choice. The remedy is to ask the dinov3-hot autho
 README mentions (a human action; not done). Re-running the analyses from the committed per-polygon tables does not
 need dinov3-hot at all.
 
-## 4. Licence recommendation for our code (not yet applied)
+## 4. Licences applied (2026-12-08, Halidh's decision)
 
-| | MIT | Apache-2.0 |
-|---|---|---|
-| Length / simplicity | Very short, widely understood | Longer |
-| Patent grant | None explicit | Explicit patent licence and patent-retaliation clause |
-| Notice requirements | Keep copyright + licence text | Keep licence, NOTICE file, state significant changes |
-| Fit with research code | Common for academic code | Common for larger or corporate-adjacent projects |
-| Compatibility with GPL/AGPL projects | Compatible | Compatible with GPLv3/AGPLv3 |
-| Matches dinov3-hot's stated intent | – | Yes (if Apache-2.0 is confirmed upstream) |
+- **Code** (`src/`, `scripts/`, `tests/`): **MIT** — `LICENSE`. Checked before applying: an automated comparison of
+  every line of our code against the upstream clones found only trivial idioms (e.g. `if __name__ == "__main__":`),
+  the nine fAIr parameter values, and calls to the imported upstream functions. No upstream code is copied.
+- **Paper, docs, reports, notes, our own plots:** **CC BY 4.0** — `LICENSES/CC-BY-4.0.txt`. None of these contain
+  third-party imagery or text.
+- **Everything else keeps its own licence**; see the path-by-path map in `LICENSING.md`. Upstream fAIr code,
+  dinov3-hot, the model and the datasets are not relicensed and are not included.
 
-**Recommendation: MIT** for the code (`src/`, `scripts/`, `tests/`), because this is small single-author research
-code with no patentable technique, and MIT is the simplest for students and researchers to reuse. Apache-2.0 is a
-reasonable alternative if you want an explicit patent grant or to match the Apache-2.0 intent of dinov3-hot.
+**Remaining uncertainty (flagged, not blocking the code licence):** whether per-polygon result tables computed from
+SpaceNet imagery or against OSM labels count as adapted material / a derivative database. `LICENSING.md` applies
+the conservative reading (CC BY-SA 4.0 for SpaceNet-derived, ODbL for OSM-derived).
 
-**Separately, for non-code material** (recommended, also not applied):
-- Paper, reports and `docs/` text and figures: **CC BY 4.0**.
-- Data-derived files listed in §2 keep their upstream terms (CC BY-SA 4.0 for SpaceNet-derived; CC BY 4.0 / ODbL
-  attribution for HOT-derived). A top-level licence file must say that it does **not** cover them.
+## 5. Audit crops: licence verification (2026-12-08)
 
-**Decision needed from Halidh:** MIT or Apache-2.0 for code, and whether to adopt CC BY 4.0 for text. Nothing has
-been applied.
+The 120 crops are cut-outs of third-party imagery with one predicted outline drawn on them (no OSM or SpaceNet
+reference outlines). What was checked:
+
+| Source of crops | Licence found | Where checked | Redistribution of adapted crops |
+|---|---|---|---|
+| Khartoum, Paris (80 crops) | CC BY-SA 4.0, SpaceNet Partners | spacenet.ai SpaceNet 2 page (recorded in `notes/licences_and_independence.md`); SpaceNet paper (arXiv:1807.01232) | Permitted with attribution, notice of changes, link to licence, and **share-alike**: the crops must be shared under CC BY-SA 4.0 (not CC BY 4.0, not MIT). The AWS Open Data registry lists SpaceNet's licence as "Various", pointing to per-dataset terms; the SpaceNet 2 terms are CC BY-SA 4.0. |
+| HOT Peru, Eswatini, Japan, Philippines (32 crops) | CC BY 4.0 | OpenAerialMap per-image metadata (`api.openaerialmap.org/meta`, image `_meta.json`) | Permitted with attribution ("Open Imagery Network / OpenAerialMap contributors" and the provider), link to licence, notice of changes. |
+| HOT Tajikistan (8 crops) | **CC BY-SA 4.0** | OpenAerialMap image metadata (provider: FAZO Institute) | Permitted with attribution and **share-alike** (CC BY-SA 4.0). This contradicts the earlier assumption that all HOT imagery is CC BY 4.0; corrected here. |
+
+Other facts:
+- OpenAerialMap's terms: copyright stays with the original source; contributors grant OAM the right to license
+  the imagery (stated platform default CC BY 4.0), and **per-image metadata governs**. OAM gives no warranty that
+  an uploader held the rights.
+- The HOT dataset card lists `cc-by-4.0` and `odbl`.
+- No crop shows OSM geometry, so ODbL does not attach to the crops themselves.
+- CC BY and CC BY-SA allow sharing adapted material without asking permission; neither has a non-commercial or
+  no-derivatives restriction for these images.
+
+**Finding:** redistributing the crops publicly appears permitted, provided they are released under **CC BY-SA 4.0**
+(K, P and Tajikistan crops) or **CC BY 4.0** (other HOT crops), with the attribution in
+`outputs/m3/audit/crops/ATTRIBUTION.md`, and kept outside the MIT/CC BY grants. Residual risks: reliance on
+upstream licence statements (no warranty from OAM or SpaceNet), and per-crop licence tracking (the source project of every crop is recorded in `audit_key.csv`).
+**They stay out of the public repository until Halidh approves.**

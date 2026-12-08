@@ -86,7 +86,7 @@ The preserved labels (`labels_R1_original.csv`, read-only, SHA-256 `16c47daa…d
 
 The audit crops were drawn once with seed 42, and `scripts/m3_audit_sheet.py` must **not** be re-run, because that would regenerate them.
 
-1. **Rater labels the crops.** The rater opens `outputs/m3/audit/LABEL_HERE.html` (not in git; rebuild it from the crops with `scripts/m3_audit_labeler.py`), labels the 120 crops (keys 1–4) and saves `labels_R1.csv`.
+1. **Rater labels the crops.** The rater opens `outputs/m3/audit/LABEL_HERE.html` (not in git; rebuild it from the crops with `scripts/m3_audit_labeler.py`; the crop images are not in the public repository), labels the 120 crops (keys 1–4) and saves `labels_R1.csv`.
 2. **Finish script runs.** `scripts/m3_audit_finish.py`:
    - Validates the file.
    - Stores a read-only copy of the original and records its SHA-256 in `label_hashes.txt`. Only then does it open `audit_key.csv`.
