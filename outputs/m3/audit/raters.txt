@@ -1,0 +1,5 @@
+R1: Halidh
+R2: none. The single-rater fallback (Amendment 01 §7a) was declared by Halidh on 2026-12-08 at 10:04 UTC.
+Consequence: inter-rater κ(R1, R2) is not estimable. The primary S3 κ = κ(geometric category -> action, R1 label).
+The audit is reported as SINGLE-RATER. Use audit_sheet_R1.html only; audit_sheet_R2.html is unused.
+R1 has not seen audit_key.csv, the reference outlines or any per-polygon category output.

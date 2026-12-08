@@ -1,0 +1,40 @@
+{
+  "n_chips": 60,
+  "n_reference": 1889,
+  "n_predictions": 3333,
+  "object_level": {
+    "iou_0.3": {
+      "tp": 1147,
+      "fp": 2186,
+      "fn": 742,
+      "precision": 0.3441,
+      "recall": 0.6072,
+      "f1": 0.4393
+    },
+    "iou_0.5": {
+      "tp": 734,
+      "fp": 2599,
+      "fn": 1155,
+      "precision": 0.2202,
+      "recall": 0.3886,
+      "f1": 0.2811
+    },
+    "iou_0.75": {
+      "tp": 149,
+      "fp": 3184,
+      "fn": 1740,
+      "precision": 0.0447,
+      "recall": 0.0789,
+      "f1": 0.0571
+    }
+  },
+  "mean_iou_of_matched_at_0.5": 0.6555,
+  "pixel_iou": 0.5941,
+  "fp_breakdown_at_0.5": {
+    "no_overlap_with_any_reference": 437,
+    "duplicate_of_matched_building": 0,
+    "overlaps_but_iou_below_0.5": 2162,
+    "of_which_mostly_inside_a_reference_(>=50%_area)_i.e._fragment_or_partial": 1754,
+    "mostly_background_(<20%_area_inside_any_reference)": 587
+  }
+}

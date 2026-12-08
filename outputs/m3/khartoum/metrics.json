@@ -1,0 +1,43 @@
+{
+  "region": "khartoum",
+  "n_units": 60,
+  "n_reference": 1889,
+  "n_predictions": 3333,
+  "n_usable_for_calibration": 3307,
+  "n_excluded_no_instance_stats": 26,
+  "object_level": {
+    "iou_0.3": {
+      "tp": 1147,
+      "fp": 2186,
+      "fn": 742,
+      "precision": 0.3441,
+      "recall": 0.6072,
+      "f1": 0.4393
+    },
+    "iou_0.5": {
+      "tp": 734,
+      "fp": 2599,
+      "fn": 1155,
+      "precision": 0.2202,
+      "recall": 0.3886,
+      "f1": 0.2811
+    },
+    "iou_0.75": {
+      "tp": 149,
+      "fp": 3184,
+      "fn": 1740,
+      "precision": 0.0447,
+      "recall": 0.0789,
+      "f1": 0.0571
+    }
+  },
+  "mean_iou_of_matched_at_0.5": 0.6555,
+  "pixel_iou": 0.5941,
+  "category_counts": {
+    "fragment": 1720,
+    "correct": 734,
+    "background": 587,
+    "ambiguous": 231,
+    "merge": 61
+  }
+}

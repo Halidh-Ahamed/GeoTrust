@@ -1,0 +1,20 @@
+# Environment and caches
+.venv/
+.pip-cache/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Downloaded inputs (not redistributed; see REPRODUCE.md)
+data/
+models/*.onnx
+upstream/
+
+# Large regenerable per-unit model outputs (rebuild with scripts/reproduce_m3.sh full)
+outputs/predictions/
+outputs/m3/*/predictions/
+*_maps.npz
+
+# Audit page embeds the 120 crops (14 MB); the crops themselves are kept
+outputs/m3/audit/LABEL_HERE.html
+outputs/m3/audit/unused_grid_sheets/

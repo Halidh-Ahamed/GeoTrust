@@ -1,0 +1,43 @@
+{
+  "region": "paris",
+  "n_units": 100,
+  "n_reference": 1566,
+  "n_predictions": 2193,
+  "n_usable_for_calibration": 2187,
+  "n_excluded_no_instance_stats": 6,
+  "object_level": {
+    "iou_0.3": {
+      "tp": 1050,
+      "fp": 1143,
+      "fn": 516,
+      "precision": 0.4788,
+      "recall": 0.6705,
+      "f1": 0.5587
+    },
+    "iou_0.5": {
+      "tp": 544,
+      "fp": 1649,
+      "fn": 1022,
+      "precision": 0.2481,
+      "recall": 0.3474,
+      "f1": 0.2894
+    },
+    "iou_0.75": {
+      "tp": 29,
+      "fp": 2164,
+      "fn": 1537,
+      "precision": 0.0132,
+      "recall": 0.0185,
+      "f1": 0.0154
+    }
+  },
+  "mean_iou_of_matched_at_0.5": 0.6073,
+  "pixel_iou": 0.4868,
+  "category_counts": {
+    "background": 653,
+    "correct": 544,
+    "fragment": 484,
+    "ambiguous": 406,
+    "merge": 106
+  }
+}

@@ -1,0 +1,13 @@
+=== transfer ===
+K -> P done
+P -> K done
+K -> H done
+P -> H done
+H -> K done
+H -> P done
+K -> M done
+P -> M done
+H -> M done
+M -> K done
+M -> P done
+M -> H done

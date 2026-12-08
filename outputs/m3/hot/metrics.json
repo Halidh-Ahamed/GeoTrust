@@ -1,0 +1,43 @@
+{
+  "region": "hot",
+  "n_units": 33,
+  "n_reference": 3010,
+  "n_predictions": 2815,
+  "n_usable_for_calibration": 2805,
+  "n_excluded_no_instance_stats": 10,
+  "object_level": {
+    "iou_0.3": {
+      "tp": 1128,
+      "fp": 1687,
+      "fn": 1882,
+      "precision": 0.4007,
+      "recall": 0.3748,
+      "f1": 0.3873
+    },
+    "iou_0.5": {
+      "tp": 674,
+      "fp": 2141,
+      "fn": 2336,
+      "precision": 0.2394,
+      "recall": 0.2239,
+      "f1": 0.2314
+    },
+    "iou_0.75": {
+      "tp": 256,
+      "fp": 2559,
+      "fn": 2754,
+      "precision": 0.0909,
+      "recall": 0.085,
+      "f1": 0.0879
+    }
+  },
+  "mean_iou_of_matched_at_0.5": 0.7019,
+  "pixel_iou": 0.3964,
+  "category_counts": {
+    "fragment": 909,
+    "background": 703,
+    "correct": 674,
+    "ambiguous": 379,
+    "merge": 150
+  }
+}

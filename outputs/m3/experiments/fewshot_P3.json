@@ -1,0 +1,82 @@
+{
+  "P3": {
+    "rule": "Amendment 01 \u00a74: smallest n with median ECE <= 0.05 and 97.5th pct <= 0.08 over 40 seeds in EACH of the 3 west->east Paris strips; success if n <= 100",
+    "P3_confirmatory_K->P_EW": {
+      "smallest_n_every_strip": null,
+      "success_n_le_100": false,
+      "by_n": {
+        "25": {
+          "every_strip_passes": false,
+          "per_strip": {
+            "EW0": false,
+            "EW1": false,
+            "EW2": false
+          }
+        },
+        "50": {
+          "every_strip_passes": false,
+          "per_strip": {
+            "EW0": false,
+            "EW1": false,
+            "EW2": false
+          }
+        },
+        "100": {
+          "every_strip_passes": false,
+          "per_strip": {
+            "EW0": false,
+            "EW1": false,
+            "EW2": false
+          }
+        },
+        "200": {
+          "every_strip_passes": false,
+          "per_strip": {
+            "EW0": true,
+            "EW1": false,
+            "EW2": false
+          }
+        }
+      }
+    },
+    "robustness_K->P_NS": {
+      "smallest_n_every_strip": null,
+      "success_n_le_100": false,
+      "by_n": {
+        "25": {
+          "every_strip_passes": false,
+          "per_strip": {
+            "NS0": false,
+            "NS1": false,
+            "NS2": false
+          }
+        },
+        "50": {
+          "every_strip_passes": false,
+          "per_strip": {
+            "NS0": false,
+            "NS1": false,
+            "NS2": false
+          }
+        },
+        "100": {
+          "every_strip_passes": false,
+          "per_strip": {
+            "NS0": false,
+            "NS1": false,
+            "NS2": false
+          }
+        },
+        "200": {
+          "every_strip_passes": false,
+          "per_strip": {
+            "NS0": false,
+            "NS1": false,
+            "NS2": false
+          }
+        }
+      }
+    }
+  },
+  "infeasible": []
+}

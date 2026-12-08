@@ -1,0 +1,2 @@
+=== categories ===
+.venv/bin/python scripts/m3_experiments.py categories  12.09s user 0.17s system 98% cpu 12.391 total

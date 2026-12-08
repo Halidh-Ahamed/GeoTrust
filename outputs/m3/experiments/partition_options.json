@@ -1,0 +1,1161 @@
+{
+  "K": {
+    "n_cells": 42,
+    "n_polys": 3307,
+    "grid_extent_cells": [
+      9,
+      25
+    ],
+    "O_original_random_cells": {
+      "n_partitions": 5,
+      "per_partition": [
+        {
+          "eval_cells": 21,
+          "pool_cells": 4,
+          "buffer_cells": 17,
+          "eval_polys": 1757,
+          "pool_polys": 150,
+          "buffer_polys": 1400
+        },
+        {
+          "eval_cells": 21,
+          "pool_cells": 1,
+          "buffer_cells": 20,
+          "eval_polys": 1605,
+          "pool_polys": 48,
+          "buffer_polys": 1654
+        },
+        {
+          "eval_cells": 21,
+          "pool_cells": 1,
+          "buffer_cells": 20,
+          "eval_polys": 1854,
+          "pool_polys": 18,
+          "buffer_polys": 1435
+        },
+        {
+          "eval_cells": 21,
+          "pool_cells": 3,
+          "buffer_cells": 18,
+          "eval_polys": 1339,
+          "pool_polys": 174,
+          "buffer_polys": 1794
+        },
+        {
+          "eval_cells": 21,
+          "pool_cells": 5,
+          "buffer_cells": 16,
+          "eval_polys": 1713,
+          "pool_polys": 304,
+          "buffer_polys": 1290
+        }
+      ],
+      "pool_polys_min": 18,
+      "pool_polys_median": 150.0,
+      "eval_polys_min": 1339,
+      "eval_polys_median": 1713.0,
+      "buffer_cells_median": 18.0,
+      "feasible_n_in_all_partitions": [],
+      "feasible_n_in_some_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "mean_jaccard_overlap_of_eval_sets": 0.35,
+      "eval_sets_disjoint": false
+    },
+    "A_two_halves_4_directions": {
+      "n_partitions": 8,
+      "per_partition": [
+        {
+          "eval_cells": 26,
+          "pool_cells": 8,
+          "buffer_cells": 8,
+          "eval_polys": 1726,
+          "pool_polys": 385,
+          "buffer_polys": 1196
+        },
+        {
+          "eval_cells": 16,
+          "pool_cells": 18,
+          "buffer_cells": 8,
+          "eval_polys": 1581,
+          "pool_polys": 1358,
+          "buffer_polys": 368
+        },
+        {
+          "eval_cells": 22,
+          "pool_cells": 17,
+          "buffer_cells": 3,
+          "eval_polys": 1615,
+          "pool_polys": 1240,
+          "buffer_polys": 452
+        },
+        {
+          "eval_cells": 20,
+          "pool_cells": 20,
+          "buffer_cells": 2,
+          "eval_polys": 1692,
+          "pool_polys": 1414,
+          "buffer_polys": 201
+        },
+        {
+          "eval_cells": 21,
+          "pool_cells": 20,
+          "buffer_cells": 1,
+          "eval_polys": 1462,
+          "pool_polys": 1740,
+          "buffer_polys": 105
+        },
+        {
+          "eval_cells": 21,
+          "pool_cells": 20,
+          "buffer_cells": 1,
+          "eval_polys": 1845,
+          "pool_polys": 1414,
+          "buffer_polys": 48
+        },
+        {
+          "eval_cells": 22,
+          "pool_cells": 18,
+          "buffer_cells": 2,
+          "eval_polys": 1567,
+          "pool_polys": 1309,
+          "buffer_polys": 431
+        },
+        {
+          "eval_cells": 20,
+          "pool_cells": 21,
+          "buffer_cells": 1,
+          "eval_polys": 1740,
+          "pool_polys": 1462,
+          "buffer_polys": 105
+        }
+      ],
+      "pool_polys_min": 385,
+      "pool_polys_median": 1386.0,
+      "eval_polys_min": 1462,
+      "eval_polys_median": 1653.5,
+      "buffer_cells_median": 2.0,
+      "feasible_n_in_all_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "feasible_n_in_some_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "mean_jaccard_overlap_of_eval_sets": 0.346,
+      "eval_sets_disjoint": false
+    },
+    "B_spatial_kfold_k4": {
+      "n_partitions": 4,
+      "per_partition": [
+        {
+          "eval_cells": 15,
+          "pool_cells": 27,
+          "buffer_cells": 0,
+          "eval_polys": 1524,
+          "pool_polys": 1783,
+          "buffer_polys": 0
+        },
+        {
+          "eval_cells": 11,
+          "pool_cells": 31,
+          "buffer_cells": 0,
+          "eval_polys": 602,
+          "pool_polys": 2705,
+          "buffer_polys": 0
+        },
+        {
+          "eval_cells": 7,
+          "pool_cells": 35,
+          "buffer_cells": 0,
+          "eval_polys": 369,
+          "pool_polys": 2938,
+          "buffer_polys": 0
+        },
+        {
+          "eval_cells": 9,
+          "pool_cells": 33,
+          "buffer_cells": 0,
+          "eval_polys": 812,
+          "pool_polys": 2495,
+          "buffer_polys": 0
+        }
+      ],
+      "pool_polys_min": 1783,
+      "pool_polys_median": 2600.0,
+      "eval_polys_min": 369,
+      "eval_polys_median": 707.0,
+      "buffer_cells_median": 0.0,
+      "feasible_n_in_all_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "feasible_n_in_some_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "mean_jaccard_overlap_of_eval_sets": 0.0,
+      "eval_sets_disjoint": true
+    },
+    "B_spatial_kfold_k5": {
+      "n_partitions": 5,
+      "per_partition": [
+        {
+          "eval_cells": 5,
+          "pool_cells": 37,
+          "buffer_cells": 0,
+          "eval_polys": 235,
+          "pool_polys": 3072,
+          "buffer_polys": 0
+        },
+        {
+          "eval_cells": 7,
+          "pool_cells": 35,
+          "buffer_cells": 0,
+          "eval_polys": 369,
+          "pool_polys": 2938,
+          "buffer_polys": 0
+        },
+        {
+          "eval_cells": 10,
+          "pool_cells": 31,
+          "buffer_cells": 1,
+          "eval_polys": 602,
+          "pool_polys": 2705,
+          "buffer_polys": 0
+        },
+        {
+          "eval_cells": 15,
+          "pool_cells": 27,
+          "buffer_cells": 0,
+          "eval_polys": 1524,
+          "pool_polys": 1783,
+          "buffer_polys": 0
+        },
+        {
+          "eval_cells": 5,
+          "pool_cells": 36,
+          "buffer_cells": 1,
+          "eval_polys": 577,
+          "pool_polys": 2729,
+          "buffer_polys": 1
+        }
+      ],
+      "pool_polys_min": 1783,
+      "pool_polys_median": 2729.0,
+      "eval_polys_min": 235,
+      "eval_polys_median": 577.0,
+      "buffer_cells_median": 0.0,
+      "feasible_n_in_all_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "feasible_n_in_some_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "mean_jaccard_overlap_of_eval_sets": 0.0,
+      "eval_sets_disjoint": true
+    },
+    "C_fixed_central_eval_area": {
+      "n_partitions": 1,
+      "per_partition": [
+        {
+          "eval_cells": 15,
+          "pool_cells": 27,
+          "buffer_cells": 0,
+          "eval_polys": 1524,
+          "pool_polys": 1783,
+          "buffer_polys": 0
+        }
+      ],
+      "pool_polys_min": 1783,
+      "pool_polys_median": 1783.0,
+      "eval_polys_min": 1524,
+      "eval_polys_median": 1524.0,
+      "buffer_cells_median": 0.0,
+      "feasible_n_in_all_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "feasible_n_in_some_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "mean_jaccard_overlap_of_eval_sets": null,
+      "eval_sets_disjoint": null
+    },
+    "S_balanced_strips_k3_EW": {
+      "n_partitions": 3,
+      "per_partition": [
+        {
+          "eval_cells": 15,
+          "pool_cells": 23,
+          "buffer_cells": 4,
+          "eval_polys": 1155,
+          "pool_polys": 1886,
+          "buffer_polys": 266
+        },
+        {
+          "eval_cells": 15,
+          "pool_cells": 15,
+          "buffer_cells": 12,
+          "eval_polys": 1069,
+          "pool_polys": 905,
+          "buffer_polys": 1333
+        },
+        {
+          "eval_cells": 12,
+          "pool_cells": 22,
+          "buffer_cells": 8,
+          "eval_polys": 1083,
+          "pool_polys": 1935,
+          "buffer_polys": 289
+        }
+      ],
+      "pool_polys_min": 905,
+      "pool_polys_median": 1886.0,
+      "eval_polys_min": 1069,
+      "eval_polys_median": 1083.0,
+      "buffer_cells_median": 8.0,
+      "feasible_n_in_all_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "feasible_n_in_some_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "mean_jaccard_overlap_of_eval_sets": 0.0,
+      "eval_sets_disjoint": true
+    },
+    "S_balanced_strips_k3_NS": {
+      "n_partitions": 3,
+      "per_partition": [
+        {
+          "eval_cells": 14,
+          "pool_cells": 27,
+          "buffer_cells": 1,
+          "eval_polys": 1174,
+          "pool_polys": 2128,
+          "buffer_polys": 5
+        },
+        {
+          "eval_cells": 12,
+          "pool_cells": 22,
+          "buffer_cells": 8,
+          "eval_polys": 1187,
+          "pool_polys": 1566,
+          "buffer_polys": 554
+        },
+        {
+          "eval_cells": 16,
+          "pool_cells": 22,
+          "buffer_cells": 4,
+          "eval_polys": 946,
+          "pool_polys": 1567,
+          "buffer_polys": 794
+        }
+      ],
+      "pool_polys_min": 1566,
+      "pool_polys_median": 1567.0,
+      "eval_polys_min": 946,
+      "eval_polys_median": 1174.0,
+      "buffer_cells_median": 4.0,
+      "feasible_n_in_all_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "feasible_n_in_some_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "mean_jaccard_overlap_of_eval_sets": 0.0,
+      "eval_sets_disjoint": true
+    },
+    "S_balanced_strips_k4_EW": {
+      "n_partitions": 4,
+      "per_partition": [
+        {
+          "eval_cells": 13,
+          "pool_cells": 26,
+          "buffer_cells": 3,
+          "eval_polys": 965,
+          "pool_polys": 2024,
+          "buffer_polys": 318
+        },
+        {
+          "eval_cells": 12,
+          "pool_cells": 21,
+          "buffer_cells": 9,
+          "eval_polys": 743,
+          "pool_polys": 1131,
+          "buffer_polys": 1433
+        },
+        {
+          "eval_cells": 7,
+          "pool_cells": 25,
+          "buffer_cells": 10,
+          "eval_polys": 993,
+          "pool_polys": 1637,
+          "buffer_polys": 677
+        },
+        {
+          "eval_cells": 10,
+          "pool_cells": 24,
+          "buffer_cells": 8,
+          "eval_polys": 606,
+          "pool_polys": 2088,
+          "buffer_polys": 613
+        }
+      ],
+      "pool_polys_min": 1131,
+      "pool_polys_median": 1830.5,
+      "eval_polys_min": 606,
+      "eval_polys_median": 854.0,
+      "buffer_cells_median": 8.5,
+      "feasible_n_in_all_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "feasible_n_in_some_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "mean_jaccard_overlap_of_eval_sets": 0.0,
+      "eval_sets_disjoint": true
+    },
+    "S_balanced_strips_k4_NS": {
+      "n_partitions": 4,
+      "per_partition": [
+        {
+          "eval_cells": 10,
+          "pool_cells": 28,
+          "buffer_cells": 4,
+          "eval_polys": 843,
+          "pool_polys": 2133,
+          "buffer_polys": 331
+        },
+        {
+          "eval_cells": 13,
+          "pool_cells": 21,
+          "buffer_cells": 8,
+          "eval_polys": 877,
+          "pool_polys": 1241,
+          "buffer_polys": 1189
+        },
+        {
+          "eval_cells": 4,
+          "pool_cells": 31,
+          "buffer_cells": 7,
+          "eval_polys": 778,
+          "pool_polys": 1930,
+          "buffer_polys": 599
+        },
+        {
+          "eval_cells": 15,
+          "pool_cells": 23,
+          "buffer_cells": 4,
+          "eval_polys": 809,
+          "pool_polys": 1720,
+          "buffer_polys": 778
+        }
+      ],
+      "pool_polys_min": 1241,
+      "pool_polys_median": 1825.0,
+      "eval_polys_min": 778,
+      "eval_polys_median": 826.0,
+      "buffer_cells_median": 5.5,
+      "feasible_n_in_all_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "feasible_n_in_some_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "mean_jaccard_overlap_of_eval_sets": 0.0,
+      "eval_sets_disjoint": true
+    }
+  },
+  "P": {
+    "n_cells": 48,
+    "n_polys": 2187,
+    "grid_extent_cells": [
+      8,
+      10
+    ],
+    "O_original_random_cells": {
+      "n_partitions": 5,
+      "per_partition": [
+        {
+          "eval_cells": 24,
+          "pool_cells": 0,
+          "buffer_cells": 24,
+          "eval_polys": 1031,
+          "pool_polys": 0,
+          "buffer_polys": 1156
+        },
+        {
+          "eval_cells": 24,
+          "pool_cells": 0,
+          "buffer_cells": 24,
+          "eval_polys": 994,
+          "pool_polys": 0,
+          "buffer_polys": 1193
+        },
+        {
+          "eval_cells": 24,
+          "pool_cells": 1,
+          "buffer_cells": 23,
+          "eval_polys": 695,
+          "pool_polys": 0,
+          "buffer_polys": 1492
+        },
+        {
+          "eval_cells": 24,
+          "pool_cells": 0,
+          "buffer_cells": 24,
+          "eval_polys": 1498,
+          "pool_polys": 0,
+          "buffer_polys": 689
+        },
+        {
+          "eval_cells": 24,
+          "pool_cells": 1,
+          "buffer_cells": 23,
+          "eval_polys": 918,
+          "pool_polys": 0,
+          "buffer_polys": 1269
+        }
+      ],
+      "pool_polys_min": 0,
+      "pool_polys_median": 0.0,
+      "eval_polys_min": 695,
+      "eval_polys_median": 994.0,
+      "buffer_cells_median": 24.0,
+      "feasible_n_in_all_partitions": [],
+      "feasible_n_in_some_partitions": [],
+      "mean_jaccard_overlap_of_eval_sets": 0.339,
+      "eval_sets_disjoint": false
+    },
+    "A_two_halves_4_directions": {
+      "n_partitions": 8,
+      "per_partition": [
+        {
+          "eval_cells": 25,
+          "pool_cells": 15,
+          "buffer_cells": 8,
+          "eval_polys": 1631,
+          "pool_polys": 276,
+          "buffer_polys": 280
+        },
+        {
+          "eval_cells": 23,
+          "pool_cells": 15,
+          "buffer_cells": 10,
+          "eval_polys": 556,
+          "pool_polys": 853,
+          "buffer_polys": 778
+        },
+        {
+          "eval_cells": 29,
+          "pool_cells": 10,
+          "buffer_cells": 9,
+          "eval_polys": 2002,
+          "pool_polys": 75,
+          "buffer_polys": 110
+        },
+        {
+          "eval_cells": 19,
+          "pool_cells": 18,
+          "buffer_cells": 11,
+          "eval_polys": 185,
+          "pool_polys": 1569,
+          "buffer_polys": 433
+        },
+        {
+          "eval_cells": 28,
+          "pool_cells": 14,
+          "buffer_cells": 6,
+          "eval_polys": 2031,
+          "pool_polys": 80,
+          "buffer_polys": 76
+        },
+        {
+          "eval_cells": 20,
+          "pool_cells": 23,
+          "buffer_cells": 5,
+          "eval_polys": 156,
+          "pool_polys": 1552,
+          "buffer_polys": 479
+        },
+        {
+          "eval_cells": 28,
+          "pool_cells": 11,
+          "buffer_cells": 9,
+          "eval_polys": 1514,
+          "pool_polys": 316,
+          "buffer_polys": 357
+        },
+        {
+          "eval_cells": 20,
+          "pool_cells": 18,
+          "buffer_cells": 10,
+          "eval_polys": 673,
+          "pool_polys": 1186,
+          "buffer_polys": 328
+        }
+      ],
+      "pool_polys_min": 75,
+      "pool_polys_median": 584.5,
+      "eval_polys_min": 156,
+      "eval_polys_median": 1093.5,
+      "buffer_cells_median": 9.0,
+      "feasible_n_in_all_partitions": [
+        25,
+        50
+      ],
+      "feasible_n_in_some_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "mean_jaccard_overlap_of_eval_sets": 0.308,
+      "eval_sets_disjoint": false
+    },
+    "B_spatial_kfold_k4": {
+      "n_partitions": 4,
+      "per_partition": [
+        {
+          "eval_cells": 11,
+          "pool_cells": 29,
+          "buffer_cells": 8,
+          "eval_polys": 598,
+          "pool_polys": 1216,
+          "buffer_polys": 373
+        },
+        {
+          "eval_cells": 10,
+          "pool_cells": 33,
+          "buffer_cells": 5,
+          "eval_polys": 498,
+          "pool_polys": 1130,
+          "buffer_polys": 559
+        },
+        {
+          "eval_cells": 14,
+          "pool_cells": 28,
+          "buffer_cells": 6,
+          "eval_polys": 75,
+          "pool_polys": 1928,
+          "buffer_polys": 184
+        },
+        {
+          "eval_cells": 13,
+          "pool_cells": 24,
+          "buffer_cells": 11,
+          "eval_polys": 1016,
+          "pool_polys": 655,
+          "buffer_polys": 516
+        }
+      ],
+      "pool_polys_min": 655,
+      "pool_polys_median": 1173.0,
+      "eval_polys_min": 75,
+      "eval_polys_median": 548.0,
+      "buffer_cells_median": 7.0,
+      "feasible_n_in_all_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "feasible_n_in_some_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "mean_jaccard_overlap_of_eval_sets": 0.0,
+      "eval_sets_disjoint": true
+    },
+    "B_spatial_kfold_k5": {
+      "n_partitions": 5,
+      "per_partition": [
+        {
+          "eval_cells": 11,
+          "pool_cells": 29,
+          "buffer_cells": 8,
+          "eval_polys": 719,
+          "pool_polys": 1063,
+          "buffer_polys": 405
+        },
+        {
+          "eval_cells": 11,
+          "pool_cells": 32,
+          "buffer_cells": 5,
+          "eval_polys": 728,
+          "pool_polys": 996,
+          "buffer_polys": 463
+        },
+        {
+          "eval_cells": 8,
+          "pool_cells": 34,
+          "buffer_cells": 6,
+          "eval_polys": 30,
+          "pool_polys": 2096,
+          "buffer_polys": 61
+        },
+        {
+          "eval_cells": 11,
+          "pool_cells": 26,
+          "buffer_cells": 11,
+          "eval_polys": 665,
+          "pool_polys": 874,
+          "buffer_polys": 648
+        },
+        {
+          "eval_cells": 7,
+          "pool_cells": 32,
+          "buffer_cells": 9,
+          "eval_polys": 45,
+          "pool_polys": 1927,
+          "buffer_polys": 215
+        }
+      ],
+      "pool_polys_min": 874,
+      "pool_polys_median": 1063.0,
+      "eval_polys_min": 30,
+      "eval_polys_median": 665.0,
+      "buffer_cells_median": 8.0,
+      "feasible_n_in_all_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "feasible_n_in_some_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "mean_jaccard_overlap_of_eval_sets": 0.0,
+      "eval_sets_disjoint": true
+    },
+    "C_fixed_central_eval_area": {
+      "n_partitions": 1,
+      "per_partition": [
+        {
+          "eval_cells": 13,
+          "pool_cells": 24,
+          "buffer_cells": 11,
+          "eval_polys": 1016,
+          "pool_polys": 655,
+          "buffer_polys": 516
+        }
+      ],
+      "pool_polys_min": 655,
+      "pool_polys_median": 655.0,
+      "eval_polys_min": 1016,
+      "eval_polys_median": 1016.0,
+      "buffer_cells_median": 11.0,
+      "feasible_n_in_all_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "feasible_n_in_some_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "mean_jaccard_overlap_of_eval_sets": null,
+      "eval_sets_disjoint": null
+    },
+    "S_balanced_strips_k3_EW": {
+      "n_partitions": 3,
+      "per_partition": [
+        {
+          "eval_cells": 11,
+          "pool_cells": 29,
+          "buffer_cells": 8,
+          "eval_polys": 853,
+          "pool_polys": 833,
+          "buffer_polys": 501
+        },
+        {
+          "eval_cells": 8,
+          "pool_cells": 24,
+          "buffer_cells": 16,
+          "eval_polys": 660,
+          "pool_polys": 587,
+          "buffer_polys": 940
+        },
+        {
+          "eval_cells": 29,
+          "pool_cells": 8,
+          "buffer_cells": 11,
+          "eval_polys": 674,
+          "pool_polys": 435,
+          "buffer_polys": 1078
+        }
+      ],
+      "pool_polys_min": 435,
+      "pool_polys_median": 587.0,
+      "eval_polys_min": 660,
+      "eval_polys_median": 674.0,
+      "buffer_cells_median": 11.0,
+      "feasible_n_in_all_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "feasible_n_in_some_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "mean_jaccard_overlap_of_eval_sets": 0.0,
+      "eval_sets_disjoint": true
+    },
+    "S_balanced_strips_k3_NS": {
+      "n_partitions": 3,
+      "per_partition": [
+        {
+          "eval_cells": 12,
+          "pool_cells": 29,
+          "buffer_cells": 7,
+          "eval_polys": 862,
+          "pool_polys": 802,
+          "buffer_polys": 523
+        },
+        {
+          "eval_cells": 9,
+          "pool_cells": 27,
+          "buffer_cells": 12,
+          "eval_polys": 632,
+          "pool_polys": 536,
+          "buffer_polys": 1019
+        },
+        {
+          "eval_cells": 27,
+          "pool_cells": 13,
+          "buffer_cells": 8,
+          "eval_polys": 693,
+          "pool_polys": 1060,
+          "buffer_polys": 434
+        }
+      ],
+      "pool_polys_min": 536,
+      "pool_polys_median": 802.0,
+      "eval_polys_min": 632,
+      "eval_polys_median": 693.0,
+      "buffer_cells_median": 8.0,
+      "feasible_n_in_all_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "feasible_n_in_some_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "mean_jaccard_overlap_of_eval_sets": 0.0,
+      "eval_sets_disjoint": true
+    },
+    "S_balanced_strips_k4_EW": {
+      "n_partitions": 4,
+      "per_partition": [
+        {
+          "eval_cells": 9,
+          "pool_cells": 31,
+          "buffer_cells": 8,
+          "eval_polys": 569,
+          "pool_polys": 849,
+          "buffer_polys": 769
+        },
+        {
+          "eval_cells": 9,
+          "pool_cells": 24,
+          "buffer_cells": 15,
+          "eval_polys": 746,
+          "pool_polys": 642,
+          "buffer_polys": 799
+        },
+        {
+          "eval_cells": 8,
+          "pool_cells": 21,
+          "buffer_cells": 19,
+          "eval_polys": 365,
+          "pool_polys": 656,
+          "buffer_polys": 1166
+        },
+        {
+          "eval_cells": 22,
+          "pool_cells": 16,
+          "buffer_cells": 10,
+          "eval_polys": 507,
+          "pool_polys": 1014,
+          "buffer_polys": 666
+        }
+      ],
+      "pool_polys_min": 642,
+      "pool_polys_median": 752.5,
+      "eval_polys_min": 365,
+      "eval_polys_median": 538.0,
+      "buffer_cells_median": 12.5,
+      "feasible_n_in_all_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "feasible_n_in_some_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "mean_jaccard_overlap_of_eval_sets": 0.0,
+      "eval_sets_disjoint": true
+    },
+    "S_balanced_strips_k4_NS": {
+      "n_partitions": 4,
+      "per_partition": [
+        {
+          "eval_cells": 8,
+          "pool_cells": 34,
+          "buffer_cells": 6,
+          "eval_polys": 610,
+          "pool_polys": 1074,
+          "buffer_polys": 503
+        },
+        {
+          "eval_cells": 6,
+          "pool_cells": 31,
+          "buffer_cells": 11,
+          "eval_polys": 503,
+          "pool_polys": 947,
+          "buffer_polys": 737
+        },
+        {
+          "eval_cells": 10,
+          "pool_cells": 26,
+          "buffer_cells": 12,
+          "eval_polys": 591,
+          "pool_polys": 690,
+          "buffer_polys": 906
+        },
+        {
+          "eval_cells": 24,
+          "pool_cells": 17,
+          "buffer_cells": 7,
+          "eval_polys": 483,
+          "pool_polys": 1206,
+          "buffer_polys": 498
+        }
+      ],
+      "pool_polys_min": 690,
+      "pool_polys_median": 1010.5,
+      "eval_polys_min": 483,
+      "eval_polys_median": 547.0,
+      "buffer_cells_median": 9.0,
+      "feasible_n_in_all_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "feasible_n_in_some_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "mean_jaccard_overlap_of_eval_sets": 0.0,
+      "eval_sets_disjoint": true
+    }
+  },
+  "H": {
+    "n_cells": 33,
+    "n_polys": 2805,
+    "grid_extent_cells": [
+      79001,
+      25401
+    ],
+    "O_original_stratified_random_blocks": {
+      "n_partitions": 5,
+      "per_partition": [
+        {
+          "eval_cells": 17,
+          "pool_cells": 16,
+          "buffer_cells": 0,
+          "eval_polys": 1557,
+          "pool_polys": 1248,
+          "buffer_polys": 0
+        },
+        {
+          "eval_cells": 17,
+          "pool_cells": 16,
+          "buffer_cells": 0,
+          "eval_polys": 1700,
+          "pool_polys": 1105,
+          "buffer_polys": 0
+        },
+        {
+          "eval_cells": 17,
+          "pool_cells": 16,
+          "buffer_cells": 0,
+          "eval_polys": 1817,
+          "pool_polys": 988,
+          "buffer_polys": 0
+        },
+        {
+          "eval_cells": 17,
+          "pool_cells": 16,
+          "buffer_cells": 0,
+          "eval_polys": 1489,
+          "pool_polys": 1316,
+          "buffer_polys": 0
+        },
+        {
+          "eval_cells": 17,
+          "pool_cells": 16,
+          "buffer_cells": 0,
+          "eval_polys": 1491,
+          "pool_polys": 1314,
+          "buffer_polys": 0
+        }
+      ],
+      "pool_polys_min": 988,
+      "pool_polys_median": 1248.0,
+      "eval_polys_min": 1489,
+      "eval_polys_median": 1557.0,
+      "buffer_cells_median": 0.0,
+      "feasible_n_in_all_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "feasible_n_in_some_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "mean_jaccard_overlap_of_eval_sets": 0.354,
+      "eval_sets_disjoint": false
+    },
+    "B_leave_one_project_out": {
+      "n_partitions": 5,
+      "per_partition": [
+        {
+          "eval_cells": 8,
+          "pool_cells": 25,
+          "buffer_cells": 0,
+          "eval_polys": 439,
+          "pool_polys": 2366,
+          "buffer_polys": 0
+        },
+        {
+          "eval_cells": 8,
+          "pool_cells": 25,
+          "buffer_cells": 0,
+          "eval_polys": 315,
+          "pool_polys": 2490,
+          "buffer_polys": 0
+        },
+        {
+          "eval_cells": 8,
+          "pool_cells": 25,
+          "buffer_cells": 0,
+          "eval_polys": 267,
+          "pool_polys": 2538,
+          "buffer_polys": 0
+        },
+        {
+          "eval_cells": 1,
+          "pool_cells": 32,
+          "buffer_cells": 0,
+          "eval_polys": 367,
+          "pool_polys": 2438,
+          "buffer_polys": 0
+        },
+        {
+          "eval_cells": 8,
+          "pool_cells": 25,
+          "buffer_cells": 0,
+          "eval_polys": 1417,
+          "pool_polys": 1388,
+          "buffer_polys": 0
+        }
+      ],
+      "pool_polys_min": 1388,
+      "pool_polys_median": 2438.0,
+      "eval_polys_min": 267,
+      "eval_polys_median": 367.0,
+      "buffer_cells_median": 0.0,
+      "feasible_n_in_all_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "feasible_n_in_some_partitions": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "mean_jaccard_overlap_of_eval_sets": 0.0,
+      "eval_sets_disjoint": true
+    }
+  }
+}

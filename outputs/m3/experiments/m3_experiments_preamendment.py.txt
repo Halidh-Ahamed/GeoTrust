@@ -1,0 +1,402 @@
+"""Milestone 3 experiments E1–E5 as pre-registered in notes/m3_preregistration.md.
+
+Stages (run in order; each writes to outputs/m3/experiments/):
+  check      spatial-cell availability + calibration/evaluation separation check (must pass first)
+  transfer   E1 within-region full-local baseline + E2 cross-region transfer (+ Mozambique sensitivity)
+  fewshot    E3 few-shot recalibration (5 partitions x 40 seeds per n)
+  review     E4 review prioritisation (raw vs Platt equivalence, feature model vs raw, random, oracle)
+  categories E5 category shares, threshold sensitivity, fragment-vs-background score separation
+Usage: python scripts/m3_experiments.py check|transfer|fewshot|review|categories|all
+"""
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from scipy.stats import kendalltau
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+from hcal.calibrators import FeatureLR, InterceptUpdate, Isotonic, Platt, Raw, Temperature  # noqa: E402
+from hcal.matching import categorize  # noqa: E402
+from hcal.metrics import all_metrics, auroc, ci, cluster_bootstrap, ece_width  # noqa: E402
+from hcal.spatial import partition, verify_separation  # noqa: E402
+
+OUT = ROOT / "outputs" / "m3" / "experiments"
+REGIONS = {"K": "khartoum", "P": "paris", "H": "hot", "M": "mozambique"}
+STRATA = {"K": None, "P": None, "H": "stratum", "M": None}
+PARTITIONS = [0, 1, 2, 3, 4]
+SEEDS = list(range(40))
+NS = [25, 50, 100, 200]
+N_BOOT = 2000
+DIRECTIONS = [("K", "P"), ("P", "K"), ("K", "H"), ("P", "H"), ("H", "K"), ("H", "P")]
+SENSITIVITY_DIRECTIONS = [("K", "M"), ("P", "M"), ("H", "M"), ("M", "K"), ("M", "P"), ("M", "H")]
+
+
+def load(code):
+    d = ROOT / "outputs" / "m3" / REGIONS[code]
+    df = pd.read_csv(d / "per_prediction.csv").dropna(subset=["prob_mean"]).reset_index(drop=True)
+    df["y"] = df["tp_iou50"].astype(int)
+    df["log_area"] = np.log(df["area_m2"])
+    df["log_px"] = np.log(df["px"])
+    units = pd.read_csv(d / "units.csv")
+    cells = units.groupby("cell_id").agg(gx=("gx", "first"), gy=("gy", "first"),
+                                         stratum=("stratum", "first")).reset_index()
+    return df, cells
+
+
+DATA = {}
+
+
+def data(code):
+    if code not in DATA:
+        DATA[code] = load(code)
+    return DATA[code]
+
+
+def split(code, s):
+    df, cells = data(code)
+    ev, pool, dropped = partition(cells, seed=s, strata=STRATA[code])
+    return df[df.cell_id.isin(ev)], df[df.cell_id.isin(pool)], (ev, pool, dropped)
+
+
+def fit_all(train):
+    return {"raw": Raw().fit(train), "platt": Platt().fit(train), "isotonic": Isotonic().fit(train),
+            "features": FeatureLR().fit(train), "temperature": Temperature().fit(train)}
+
+
+def boot_metrics(test, preds: dict, extra_pairs=()):
+    """Point metrics + cluster-bootstrap CIs for each score, and paired differences in extra_pairs
+    (list of (metric, a, b)) giving a - b."""
+    y = test["y"].to_numpy()
+    point = {k: all_metrics(y, p) for k, p in preds.items()}
+
+    def fn(idx):
+        out = {}
+        for k, p in preds.items():
+            out[f"{k}|ece"] = ece_width(y[idx], p[idx])
+            out[f"{k}|auroc"] = auroc(y[idx], p[idx])
+        return out
+
+    bs = cluster_bootstrap(test["cell_id"].to_numpy(), fn, n_boot=N_BOOT, seed=0)
+    res = {k: {**{m: round(v, 4) for m, v in point[k].items()},
+               "ece_ci": ci(bs[f"{k}|ece"]), "auroc_ci": ci(bs[f"{k}|auroc"])} for k in preds}
+    diffs = {}
+    for metric, a, b in extra_pairs:
+        d = bs[f"{a}|{metric}"] - bs[f"{b}|{metric}"]
+        diffs[f"{metric}:{a}-{b}"] = {"point": round(point[a][metric] - point[b][metric], 4), "ci": ci(d)}
+    return res, diffs
+
+
+# ------------------------------------------------------------------ check
+def stage_check():
+    report, ok = {}, True
+    for code in ["K", "P", "H", "M"]:
+        df, cells = data(code)
+        report[code] = {"n_cells": len(cells), "n_polygons": len(df), "partitions": {}}
+        for s in PARTITIONS:
+            test, pool, (ev, po, dr) = split(code, s)
+            sep = verify_separation(cells, ev, po, strata=STRATA[code])
+            ok &= sep
+            report[code]["partitions"][s] = {
+                "eval_cells": len(ev), "pool_cells": len(po), "buffer_dropped_cells": len(dr),
+                "eval_polygons": len(test), "pool_polygons": len(pool),
+                "eval_correct": int(test.y.sum()), "pool_correct": int(pool.y.sum()),
+                "separation_verified": sep,
+                "few_shot_feasible_n": [n for n in NS if len(pool) >= n]}
+    report["all_separation_checks_pass"] = bool(ok)
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "separation_check.json").write_text(json.dumps(report, indent=2))
+    print(json.dumps(report, indent=2))
+    if not ok:
+        raise SystemExit("SEPARATION CHECK FAILED: stop (pre-registration §8)")
+
+
+# ------------------------------------------------------------------ transfer
+def stage_transfer():
+    res = {"E1_within_region_full_local": {}, "E2_transfer": {}, "E2_sensitivity_mozambique": {}}
+    for code in ["K", "P", "H", "M"]:
+        test, pool, _ = split(code, 0)
+        models = fit_all(pool)
+        preds = {k: m.predict(test) for k, m in models.items()}
+        r, _ = boot_metrics(test, preds)
+        res["E1_within_region_full_local"][code] = {"n_fit": len(pool), "n_eval": len(test),
+                                                    "eval_base_rate": round(float(test.y.mean()), 4), **r}
+    for key, dirs in (("E2_transfer", DIRECTIONS), ("E2_sensitivity_mozambique", SENSITIVITY_DIRECTIONS)):
+        for s, d in dirs:
+            src, _ = data(s)
+            test, _, _ = split(d, 0)
+            models = fit_all(src)
+            preds = {k: m.predict(test) for k, m in models.items()}
+            r, diffs = boot_metrics(test, preds, extra_pairs=[("ece", "platt", "raw"), ("ece", "isotonic", "raw"),
+                                                              ("ece", "features", "raw"),
+                                                              ("auroc", "features", "raw"),
+                                                              ("auroc", "platt", "raw")])
+            local = res["E1_within_region_full_local"][d]
+            gap = {k: round(r[k]["ece"] - local[k]["ece"], 4) for k in ("platt", "isotonic", "features")}
+            res[key][f"{s}->{d}"] = {"n_fit": len(src), "n_eval": len(test),
+                                     "source_base_rate": round(float(src.y.mean()), 4),
+                                     "dest_eval_base_rate": round(float(test.y.mean()), 4),
+                                     "scores": r, "paired_differences": diffs,
+                                     "ece_gap_vs_full_local": gap}
+            print(s, "->", d, {k: (r[k]["ece"], r[k]["auroc"]) for k in r}, flush=True)
+    (OUT / "transfer.json").write_text(json.dumps(res, indent=2))
+    plot_reliability()
+
+
+def plot_reliability():
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    fig, axes = plt.subplots(2, 3, figsize=(15, 9))
+    for ax, (s, d) in zip(axes.ravel(), DIRECTIONS, strict=True):
+        src, _ = data(s)
+        test, pool, _ = split(d, 0)
+        models = fit_all(src)
+        local = Platt().fit(pool)
+        y = test.y.to_numpy()
+        series = {"raw": models["raw"].predict(test), f"Platt {s}→{d}": models["platt"].predict(test),
+                  f"isotonic {s}→{d}": models["isotonic"].predict(test),
+                  f"features {s}→{d}": models["features"].predict(test), f"full local Platt ({d})": local.predict(test)}
+        for (name, p), st in zip(series.items(), ["o-", "^-", "s-", "d-", "x--"], strict=True):
+            b = np.minimum((p * 10).astype(int), 9)
+            xs = [p[b == k].mean() for k in range(10) if (b == k).sum() >= 10]
+            ys = [y[b == k].mean() for k in range(10) if (b == k).sum() >= 10]
+            ax.plot(xs, ys, st, ms=4, label=f"{name} (ECE {ece_width(y, p):.3f})")
+        ax.plot([0, 1], [0, 1], "k:", lw=1)
+        ax.set(xlim=(0, 1), ylim=(0, 1), title=f"{REGIONS[s]} → {REGIONS[d]} (eval cells, partition 0)",
+               xlabel="predicted P(correct)", ylabel="observed fraction correct")
+        ax.legend(fontsize=7)
+    fig.tight_layout()
+    (ROOT / "outputs" / "m3" / "figures").mkdir(parents=True, exist_ok=True)
+    fig.savefig(ROOT / "outputs" / "m3" / "figures" / "reliability_transfer.png", dpi=140)
+    plt.close(fig)
+
+
+# ------------------------------------------------------------------ few-shot
+def clustered_sample(pool, n, rng):
+    cells = pool.cell_id.unique()
+    rng.shuffle(cells)
+    taken = []
+    for c in cells:
+        part = pool[pool.cell_id == c]
+        taken.append(part.iloc[rng.permutation(len(part))])
+        if sum(len(t) for t in taken) >= n:
+            break
+    return pd.concat(taken).iloc[:n]
+
+
+def stage_fewshot():
+    pairs = [("K", "P"), ("P", "K"), ("K", "H"), ("P", "H")]
+    records = []
+    for s, d in pairs:
+        src, _ = data(s)
+        src_platt, src_feat = Platt().fit(src), FeatureLR().fit(src)
+        for part in PARTITIONS:
+            test, pool, _ = split(d, part)
+            y = test.y.to_numpy()
+
+            def rec(method, n, seed, p, degenerate=False):
+                m = all_metrics(y, p)
+                records.append({"pair": f"{s}->{d}", "partition": part, "n": n, "seed": seed, "method": method,
+                                "degenerate": degenerate, **m})
+
+            rec("raw (no local recalibration)", 0, -1, Raw().predict(test))
+            rec("full source Platt", 0, -1, src_platt.predict(test))
+            rec("full source features", 0, -1, src_feat.predict(test))
+            rec("full local Platt (reference)", len(pool), -1, Platt().fit(pool).predict(test))
+            for n in NS:
+                if len(pool) < n:
+                    records.append({"pair": f"{s}->{d}", "partition": part, "n": n, "seed": -1,
+                                    "method": "INFEASIBLE (pool too small)", "degenerate": False})
+                    continue
+                for seed in SEEDS:
+                    rng = np.random.default_rng(10_000 * part + seed)
+                    sample = clustered_sample(pool, n, rng)
+                    deg = sample.y.nunique() < 2
+                    rec("local Platt", n, seed, Platt().fit(sample).predict(test), deg)
+                    rec("source Platt + local intercept", n, seed,
+                        InterceptUpdate(src_platt).fit(sample).predict(test), deg)
+                    rec("source features + local intercept", n, seed,
+                        InterceptUpdate(src_feat).fit(sample).predict(test), deg)
+                    if n >= 100:
+                        rec("local isotonic", n, seed, Isotonic().fit(sample).predict(test), deg)
+            print(s, "->", d, "partition", part, "done", flush=True)
+    df = pd.DataFrame(records)
+    df.to_csv(OUT / "fewshot_records.csv", index=False)
+    summ = []
+    for (pair, method, n), g in df[df.method != "INFEASIBLE (pool too small)"].groupby(["pair", "method", "n"]):
+        summ.append({"pair": pair, "method": method, "n": n, "reps": len(g),
+                     "ece_median": g.ece.median(), "ece_p2.5": g.ece.quantile(0.025),
+                     "ece_p97.5": g.ece.quantile(0.975), "p_ece_le_0.05": (g.ece <= 0.05).mean(),
+                     "brier_median": g.brier.median(), "auroc_median": g.auroc.median(),
+                     "auroc_p2.5": g.auroc.quantile(0.025), "auroc_p97.5": g.auroc.quantile(0.975),
+                     "degenerate_rate": g.degenerate.mean()})
+    summ = pd.DataFrame(summ)
+    summ.to_csv(OUT / "fewshot_summary.csv", index=False)
+    infeasible = df[df.method == "INFEASIBLE (pool too small)"][["pair", "partition", "n"]].to_dict("records")
+    # P3: smallest n where source Platt + local intercept has median ECE <= 0.05 and p97.5 <= 0.08 (K->P)
+    p3 = summ[(summ.pair == "K->P") & (summ.method == "source Platt + local intercept")].sort_values("n")
+    hit = p3[(p3.ece_median <= 0.05) & (p3["ece_p97.5"] <= 0.08)]
+    p3_res = {"smallest_n": int(hit.n.iloc[0]) if len(hit) else None,
+              "success_n_le_100": bool(len(hit) and hit.n.iloc[0] <= 100), "rows": p3.to_dict("records")}
+    (OUT / "fewshot_P3.json").write_text(json.dumps({"P3": p3_res, "infeasible": infeasible}, indent=2, default=float))
+    print(summ.to_string())
+    plot_fewshot(summ)
+
+
+def plot_fewshot(summ):
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    pairs = summ.pair.unique()
+    fig, axes = plt.subplots(1, len(pairs), figsize=(5 * len(pairs), 4.2), squeeze=False)
+    for ax, pair in zip(axes[0], pairs, strict=True):
+        g = summ[summ.pair == pair]
+        for method in ["local Platt", "source Platt + local intercept", "source features + local intercept",
+                       "local isotonic"]:
+            h = g[g.method == method].sort_values("n")
+            if len(h):
+                ax.plot(h.n, h.ece_median, "o-", label=method)
+                ax.fill_between(h.n, h["ece_p2.5"], h["ece_p97.5"], alpha=0.15)
+        for method, ls in [("raw (no local recalibration)", ":"), ("full source Platt", "--"),
+                           ("full local Platt (reference)", "-.")]:
+            h = g[g.method == method]
+            if len(h):
+                ax.axhline(h.ece_median.iloc[0], ls=ls, color="gray", lw=1.2, label=method)
+        ax.axhline(0.05, color="red", lw=0.8)
+        ax.set(xscale="log", xticks=NS, xticklabels=NS, title=f"few-shot {pair}", xlabel="local reviewed polygons n",
+               ylabel="ECE on separated eval cells (median, 95% band)", ylim=(0, None))
+        ax.legend(fontsize=6)
+    fig.tight_layout()
+    fig.savefig(ROOT / "outputs" / "m3" / "figures" / "fewshot_ece.png", dpi=140)
+    plt.close(fig)
+
+
+# ------------------------------------------------------------------ review
+def errors_found(order_scores, is_err, tiebreak, fracs):
+    idx = np.lexsort((tiebreak, order_scores))
+    cum = np.cumsum(is_err[idx])
+    n = len(is_err)
+    return {f: float(cum[max(int(round(f * n)), 1) - 1]) for f in fracs}, cum
+
+
+def stage_review():
+    fracs = [0.05, 0.10, 0.25, 0.50]
+    res = {}
+    curves_for_plot = {}
+    for s, d in DIRECTIONS + [("K", "M")]:
+        src, _ = data(s)
+        test, _, _ = split(d, 0)
+        is_err = 1 - test.y.to_numpy()
+        n = len(is_err)
+        tb = np.random.default_rng(0).random(n)
+        raw = Raw().predict(test)
+        platt = Platt().fit(src).predict(test)
+        feat = FeatureLR().fit(src).predict(test)
+        tau = kendalltau(raw, platt).statistic
+        same_order = bool(np.array_equal(np.lexsort((tb, raw)), np.lexsort((tb, platt))))
+        e_raw, c_raw = errors_found(raw, is_err, tb, fracs)
+        e_platt, _ = errors_found(platt, is_err, tb, fracs)
+        e_feat, c_feat = errors_found(feat, is_err, tb, fracs)
+        rand = np.array([np.cumsum(is_err[np.random.default_rng(k).permutation(n)]) for k in range(1000)])
+        rand_at = {f: {"mean": float(rand[:, max(int(round(f * n)), 1) - 1].mean()),
+                       "p97.5": float(np.percentile(rand[:, max(int(round(f * n)), 1) - 1], 97.5))} for f in fracs}
+        oracle = {f: float(min(max(int(round(f * n)), 1), is_err.sum())) for f in fracs}
+        cells = test.cell_id.to_numpy()
+
+        def fn(idx):
+            ie, tbb = is_err[idx], tb[idx]
+            a, _ = errors_found(raw[idx], ie, tbb, fracs)
+            b, _ = errors_found(feat[idx], ie, tbb, fracs)
+            return {str(f): b[f] - a[f] for f in fracs}
+
+        bs = cluster_bootstrap(cells, fn, n_boot=N_BOOT, seed=0)
+        res[f"{s}->{d}"] = {
+            "n_queue": n, "n_errors": int(is_err.sum()), "error_rate": round(float(is_err.mean()), 4),
+            "raw_vs_platt": {"kendall_tau": round(float(tau), 6), "identical_order_with_shared_tiebreak": same_order,
+                             "note": "Platt is a monotone increasing map of raw confidence, so it cannot change "
+                                     "the review order; it is reported only for completeness."},
+            "errors_found": {str(f): {"raw": e_raw[f], "platt": e_platt[f], "features": e_feat[f],
+                                      "random_mean": rand_at[f]["mean"], "random_p97.5": rand_at[f]["p97.5"],
+                                      "oracle": oracle[f],
+                                      "raw_beats_random_p97.5": e_raw[f] > rand_at[f]["p97.5"],
+                                      "features_minus_raw": {"point": e_feat[f] - e_raw[f], "ci": ci(bs[str(f)])}}
+                             for f in fracs},
+        }
+        curves_for_plot[f"{s}->{d}"] = (c_raw, c_feat, rand.mean(0), np.minimum(np.arange(1, n + 1), is_err.sum()))
+        print(s, "->", d, json.dumps(res[f"{s}->{d}"]["errors_found"]["0.1"]), flush=True)
+    (OUT / "review.json").write_text(json.dumps(res, indent=2, default=float))
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    fig, axes = plt.subplots(1, 3, figsize=(16, 4.5))
+    for ax, key in zip(axes, ["K->P", "P->K", "K->H"], strict=True):
+        c_raw, c_feat, c_rand, c_or = curves_for_plot[key]
+        x = np.arange(1, len(c_raw) + 1)
+        ax.plot(x, c_rand, lw=2, label="random (mean of 1000)")
+        ax.plot(x, c_raw, label="lowest raw first (= lowest Platt first)")
+        ax.plot(x, c_feat, label=f"lowest feature-model first ({key.split('->')[0]}-trained)")
+        ax.plot(x, c_or, "--", label="oracle")
+        ax.set(title=f"Review order on {key.split('->')[1]} eval cells", xlabel="polygons reviewed",
+               ylabel="incorrect polygons found")
+        ax.legend(fontsize=7)
+    fig.tight_layout()
+    fig.savefig(ROOT / "outputs" / "m3" / "figures" / "review_curves.png", dpi=140)
+    plt.close(fig)
+
+
+# ------------------------------------------------------------------ categories
+def stage_categories():
+    variants = {"primary (50,20)": (0.5, 0.2), "(40,10)": (0.4, 0.1), "(60,30)": (0.6, 0.3),
+                "(40,30)": (0.4, 0.3), "(60,10)": (0.6, 0.1)}
+    col = {0.4: "n_refs_own_ge_40", 0.5: "n_refs_own_ge_50", 0.6: "n_refs_own_ge_60"}
+    res = {}
+    for code in ["K", "P", "H", "M"]:
+        df, _ = data(code)
+        cats = {}
+        for name, (major, minor) in variants.items():
+            cats[name] = df.apply(lambda r: categorize(bool(r.tp_iou50), r.frac_inside_ref, r[col[major]],
+                                                       major, minor), axis=1)
+        prim = cats["primary (50,20)"]
+        res[code] = {"shares_primary": prim.value_counts(normalize=True).round(4).to_dict(),
+                     "counts_primary": prim.value_counts().to_dict(),
+                     "fraction_changing_category": {k: round(float((v != prim).mean()), 4)
+                                                    for k, v in cats.items() if k != "primary (50,20)"}}
+        res[code]["max_fraction_changing"] = max(res[code]["fraction_changing_category"].values())
+    # fragment-or-merge vs background separation on eval cells (partition 0), scores from primary transfers
+    sep = {}
+    for s, d in [("K", "P"), ("P", "K"), ("K", "H"), ("P", "H")]:
+        src, _ = data(s)
+        test, _, _ = split(d, 0)
+        cat = test.category
+        mask = cat.isin(["fragment", "merge", "background"]).to_numpy()
+        t = test[mask]
+        lab = t.category.isin(["fragment", "merge"]).astype(int).to_numpy()  # 1 = fragment/merge (edit)
+        scores = {"raw": Raw().predict(t), "features(P(correct))": FeatureLR().fit(src).predict(t)}
+        out = {"n": int(mask.sum()), "n_fragment_or_merge": int(lab.sum())}
+        for k, p in scores.items():
+            bs = cluster_bootstrap(t.cell_id.to_numpy(), lambda idx, p=p: auroc(lab[idx], p[idx]), N_BOOT, 0)
+            out[k] = {"auroc": round(auroc(lab, p), 4), "ci": ci(bs)}
+        sep[f"{s}->{d}"] = out
+    res["fragment_vs_background_separation"] = sep
+    (OUT / "categories.json").write_text(json.dumps(res, indent=2, default=float))
+    print(json.dumps(res, indent=2, default=float))
+
+
+if __name__ == "__main__":
+    stage = sys.argv[1] if len(sys.argv) > 1 else "all"
+    OUT.mkdir(parents=True, exist_ok=True)
+    stages = {"check": stage_check, "transfer": stage_transfer, "fewshot": stage_fewshot,
+              "review": stage_review, "categories": stage_categories}
+    for name in (stages if stage == "all" else [stage]):
+        print(f"=== {name} ===", flush=True)
+        stages[name]()

@@ -1,0 +1,541 @@
+{
+  "K->P": {
+    "queue": "all polygons",
+    "n_queue": 2187,
+    "n_errors": 1643,
+    "error_rate": 0.7513,
+    "raw_vs_platt": {
+      "kendall_tau": 1.0,
+      "identical_order_with_shared_tiebreak": true,
+      "note": "Platt is a monotone increasing map of raw confidence, so it cannot change the review order; it is reported only for completeness."
+    },
+    "errors_found": {
+      "0.05": {
+        "raw": 108.0,
+        "platt": 108.0,
+        "features": 108.0,
+        "random_mean": 81.859,
+        "random_p97.5": 90.0,
+        "oracle": 109.0,
+        "raw_beats_random_p97.5": true,
+        "features_minus_raw": {
+          "point": 0.0,
+          "ci": [
+            -3.0,
+            3.0
+          ]
+        }
+      },
+      "0.1": {
+        "raw": 218.0,
+        "platt": 218.0,
+        "features": 218.0,
+        "random_mean": 164.307,
+        "random_p97.5": 176.0,
+        "oracle": 219.0,
+        "raw_beats_random_p97.5": true,
+        "features_minus_raw": {
+          "point": 0.0,
+          "ci": [
+            -4.0,
+            2.0
+          ]
+        }
+      },
+      "0.25": {
+        "raw": 535.0,
+        "platt": 535.0,
+        "features": 532.0,
+        "random_mean": 410.952,
+        "random_p97.5": 430.0,
+        "oracle": 547.0,
+        "raw_beats_random_p97.5": true,
+        "features_minus_raw": {
+          "point": -3.0,
+          "ci": [
+            -9.0,
+            3.0
+          ]
+        }
+      },
+      "0.5": {
+        "raw": 979.0,
+        "platt": 979.0,
+        "features": 977.0,
+        "random_mean": 821.289,
+        "random_p97.5": 841.0,
+        "oracle": 1094.0,
+        "raw_beats_random_p97.5": true,
+        "features_minus_raw": {
+          "point": -2.0,
+          "ci": [
+            -24.0,
+            13.0
+          ]
+        }
+      }
+    }
+  },
+  "P->K": {
+    "queue": "all polygons",
+    "n_queue": 3307,
+    "n_errors": 2574,
+    "error_rate": 0.7783,
+    "raw_vs_platt": {
+      "kendall_tau": 1.0,
+      "identical_order_with_shared_tiebreak": true,
+      "note": "Platt is a monotone increasing map of raw confidence, so it cannot change the review order; it is reported only for completeness."
+    },
+    "errors_found": {
+      "0.05": {
+        "raw": 165.0,
+        "platt": 165.0,
+        "features": 165.0,
+        "random_mean": 128.496,
+        "random_p97.5": 138.02499999999998,
+        "oracle": 165.0,
+        "raw_beats_random_p97.5": true,
+        "features_minus_raw": {
+          "point": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "0.1": {
+        "raw": 331.0,
+        "platt": 331.0,
+        "features": 331.0,
+        "random_mean": 257.523,
+        "random_p97.5": 271.0,
+        "oracle": 331.0,
+        "raw_beats_random_p97.5": true,
+        "features_minus_raw": {
+          "point": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "0.25": {
+        "raw": 803.0,
+        "platt": 803.0,
+        "features": 804.0,
+        "random_mean": 643.394,
+        "random_p97.5": 662.0,
+        "oracle": 827.0,
+        "raw_beats_random_p97.5": true,
+        "features_minus_raw": {
+          "point": 1.0,
+          "ci": [
+            -8.0,
+            7.0
+          ]
+        }
+      },
+      "0.5": {
+        "raw": 1490.0,
+        "platt": 1490.0,
+        "features": 1482.0,
+        "random_mean": 1286.984,
+        "random_p97.5": 1311.025,
+        "oracle": 1654.0,
+        "raw_beats_random_p97.5": true,
+        "features_minus_raw": {
+          "point": -8.0,
+          "ci": [
+            -16.0,
+            7.0
+          ]
+        }
+      }
+    }
+  },
+  "K->H": {
+    "queue": "partition-0 evaluation blocks",
+    "n_queue": 1557,
+    "n_errors": 1140,
+    "error_rate": 0.7322,
+    "raw_vs_platt": {
+      "kendall_tau": 1.0,
+      "identical_order_with_shared_tiebreak": true,
+      "note": "Platt is a monotone increasing map of raw confidence, so it cannot change the review order; it is reported only for completeness."
+    },
+    "errors_found": {
+      "0.05": {
+        "raw": 77.0,
+        "platt": 77.0,
+        "features": 77.0,
+        "random_mean": 57.188,
+        "random_p97.5": 65.0,
+        "oracle": 78.0,
+        "raw_beats_random_p97.5": true,
+        "features_minus_raw": {
+          "point": 0.0,
+          "ci": [
+            -1.0,
+            1.0
+          ]
+        }
+      },
+      "0.1": {
+        "raw": 152.0,
+        "platt": 152.0,
+        "features": 151.0,
+        "random_mean": 114.228,
+        "random_p97.5": 125.0,
+        "oracle": 156.0,
+        "raw_beats_random_p97.5": true,
+        "features_minus_raw": {
+          "point": -1.0,
+          "ci": [
+            -5.0,
+            2.0
+          ]
+        }
+      },
+      "0.25": {
+        "raw": 363.0,
+        "platt": 363.0,
+        "features": 343.0,
+        "random_mean": 284.896,
+        "random_p97.5": 300.025,
+        "oracle": 389.0,
+        "raw_beats_random_p97.5": true,
+        "features_minus_raw": {
+          "point": -20.0,
+          "ci": [
+            -26.0,
+            -10.0
+          ]
+        }
+      },
+      "0.5": {
+        "raw": 687.0,
+        "platt": 687.0,
+        "features": 640.0,
+        "random_mean": 569.76,
+        "random_p97.5": 586.0,
+        "oracle": 778.0,
+        "raw_beats_random_p97.5": true,
+        "features_minus_raw": {
+          "point": -47.0,
+          "ci": [
+            -56.0,
+            -38.0
+          ]
+        }
+      }
+    }
+  },
+  "P->H": {
+    "queue": "partition-0 evaluation blocks",
+    "n_queue": 1557,
+    "n_errors": 1140,
+    "error_rate": 0.7322,
+    "raw_vs_platt": {
+      "kendall_tau": 1.0,
+      "identical_order_with_shared_tiebreak": true,
+      "note": "Platt is a monotone increasing map of raw confidence, so it cannot change the review order; it is reported only for completeness."
+    },
+    "errors_found": {
+      "0.05": {
+        "raw": 77.0,
+        "platt": 77.0,
+        "features": 77.0,
+        "random_mean": 57.188,
+        "random_p97.5": 65.0,
+        "oracle": 78.0,
+        "raw_beats_random_p97.5": true,
+        "features_minus_raw": {
+          "point": 0.0,
+          "ci": [
+            -1.0,
+            1.0
+          ]
+        }
+      },
+      "0.1": {
+        "raw": 152.0,
+        "platt": 152.0,
+        "features": 154.0,
+        "random_mean": 114.228,
+        "random_p97.5": 125.0,
+        "oracle": 156.0,
+        "raw_beats_random_p97.5": true,
+        "features_minus_raw": {
+          "point": 2.0,
+          "ci": [
+            0.0,
+            4.0
+          ]
+        }
+      },
+      "0.25": {
+        "raw": 363.0,
+        "platt": 363.0,
+        "features": 367.0,
+        "random_mean": 284.896,
+        "random_p97.5": 300.025,
+        "oracle": 389.0,
+        "raw_beats_random_p97.5": true,
+        "features_minus_raw": {
+          "point": 4.0,
+          "ci": [
+            -1.0,
+            10.0
+          ]
+        }
+      },
+      "0.5": {
+        "raw": 687.0,
+        "platt": 687.0,
+        "features": 700.0,
+        "random_mean": 569.76,
+        "random_p97.5": 586.0,
+        "oracle": 778.0,
+        "raw_beats_random_p97.5": true,
+        "features_minus_raw": {
+          "point": 13.0,
+          "ci": [
+            1.0,
+            33.0
+          ]
+        }
+      }
+    }
+  },
+  "H->K": {
+    "queue": "all polygons",
+    "n_queue": 3307,
+    "n_errors": 2574,
+    "error_rate": 0.7783,
+    "raw_vs_platt": {
+      "kendall_tau": 1.0,
+      "identical_order_with_shared_tiebreak": true,
+      "note": "Platt is a monotone increasing map of raw confidence, so it cannot change the review order; it is reported only for completeness."
+    },
+    "errors_found": {
+      "0.05": {
+        "raw": 165.0,
+        "platt": 165.0,
+        "features": 165.0,
+        "random_mean": 128.496,
+        "random_p97.5": 138.02499999999998,
+        "oracle": 165.0,
+        "raw_beats_random_p97.5": true,
+        "features_minus_raw": {
+          "point": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "0.1": {
+        "raw": 331.0,
+        "platt": 331.0,
+        "features": 328.0,
+        "random_mean": 257.523,
+        "random_p97.5": 271.0,
+        "oracle": 331.0,
+        "raw_beats_random_p97.5": true,
+        "features_minus_raw": {
+          "point": -3.0,
+          "ci": [
+            -8.0,
+            0.0
+          ]
+        }
+      },
+      "0.25": {
+        "raw": 803.0,
+        "platt": 803.0,
+        "features": 782.0,
+        "random_mean": 643.394,
+        "random_p97.5": 662.0,
+        "oracle": 827.0,
+        "raw_beats_random_p97.5": true,
+        "features_minus_raw": {
+          "point": -21.0,
+          "ci": [
+            -33.0,
+            -9.0
+          ]
+        }
+      },
+      "0.5": {
+        "raw": 1490.0,
+        "platt": 1490.0,
+        "features": 1445.0,
+        "random_mean": 1286.984,
+        "random_p97.5": 1311.025,
+        "oracle": 1654.0,
+        "raw_beats_random_p97.5": true,
+        "features_minus_raw": {
+          "point": -45.0,
+          "ci": [
+            -65.0,
+            -21.0
+          ]
+        }
+      }
+    }
+  },
+  "H->P": {
+    "queue": "all polygons",
+    "n_queue": 2187,
+    "n_errors": 1643,
+    "error_rate": 0.7513,
+    "raw_vs_platt": {
+      "kendall_tau": 1.0,
+      "identical_order_with_shared_tiebreak": true,
+      "note": "Platt is a monotone increasing map of raw confidence, so it cannot change the review order; it is reported only for completeness."
+    },
+    "errors_found": {
+      "0.05": {
+        "raw": 108.0,
+        "platt": 108.0,
+        "features": 103.0,
+        "random_mean": 81.859,
+        "random_p97.5": 90.0,
+        "oracle": 109.0,
+        "raw_beats_random_p97.5": true,
+        "features_minus_raw": {
+          "point": -5.0,
+          "ci": [
+            -11.0,
+            0.0
+          ]
+        }
+      },
+      "0.1": {
+        "raw": 218.0,
+        "platt": 218.0,
+        "features": 211.0,
+        "random_mean": 164.307,
+        "random_p97.5": 176.0,
+        "oracle": 219.0,
+        "raw_beats_random_p97.5": true,
+        "features_minus_raw": {
+          "point": -7.0,
+          "ci": [
+            -17.0,
+            -1.0
+          ]
+        }
+      },
+      "0.25": {
+        "raw": 535.0,
+        "platt": 535.0,
+        "features": 523.0,
+        "random_mean": 410.952,
+        "random_p97.5": 430.0,
+        "oracle": 547.0,
+        "raw_beats_random_p97.5": true,
+        "features_minus_raw": {
+          "point": -12.0,
+          "ci": [
+            -25.0,
+            -3.0
+          ]
+        }
+      },
+      "0.5": {
+        "raw": 979.0,
+        "platt": 979.0,
+        "features": 970.0,
+        "random_mean": 821.289,
+        "random_p97.5": 841.0,
+        "oracle": 1094.0,
+        "raw_beats_random_p97.5": true,
+        "features_minus_raw": {
+          "point": -9.0,
+          "ci": [
+            -33.0,
+            12.0
+          ]
+        }
+      }
+    }
+  },
+  "K->M": {
+    "queue": "partition-0 evaluation blocks",
+    "n_queue": 399,
+    "n_errors": 198,
+    "error_rate": 0.4962,
+    "raw_vs_platt": {
+      "kendall_tau": 1.0,
+      "identical_order_with_shared_tiebreak": true,
+      "note": "Platt is a monotone increasing map of raw confidence, so it cannot change the review order; it is reported only for completeness."
+    },
+    "errors_found": {
+      "0.05": {
+        "raw": 19.0,
+        "platt": 19.0,
+        "features": 18.0,
+        "random_mean": 10.05,
+        "random_p97.5": 14.0,
+        "oracle": 20.0,
+        "raw_beats_random_p97.5": true,
+        "features_minus_raw": {
+          "point": -1.0,
+          "ci": [
+            -3.0,
+            0.0
+          ]
+        }
+      },
+      "0.1": {
+        "raw": 39.0,
+        "platt": 39.0,
+        "features": 36.0,
+        "random_mean": 19.96,
+        "random_p97.5": 26.0,
+        "oracle": 40.0,
+        "raw_beats_random_p97.5": true,
+        "features_minus_raw": {
+          "point": -3.0,
+          "ci": [
+            -4.0,
+            1.0
+          ]
+        }
+      },
+      "0.25": {
+        "raw": 87.0,
+        "platt": 87.0,
+        "features": 81.0,
+        "random_mean": 50.003,
+        "random_p97.5": 58.0,
+        "oracle": 100.0,
+        "raw_beats_random_p97.5": true,
+        "features_minus_raw": {
+          "point": -6.0,
+          "ci": [
+            -7.0,
+            2.0
+          ]
+        }
+      },
+      "0.5": {
+        "raw": 142.0,
+        "platt": 142.0,
+        "features": 140.0,
+        "random_mean": 99.233,
+        "random_p97.5": 108.02499999999998,
+        "oracle": 198.0,
+        "raw_beats_random_p97.5": true,
+        "features_minus_raw": {
+          "point": -2.0,
+          "ci": [
+            -8.0,
+            5.0
+          ]
+        }
+      }
+    }
+  }
+}

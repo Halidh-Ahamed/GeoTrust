@@ -1,0 +1,6 @@
+region              hot  khartoum  paris
+geometric_category                      
+background           14        13     13
+correct              13        14     13
+fragment_or_merge    13        13     14
+written <PROJECT_ROOT>/outputs/m3/audit/audit_sheet_R1.html <PROJECT_ROOT>/outputs/m3/audit/audit_sheet_R2.html

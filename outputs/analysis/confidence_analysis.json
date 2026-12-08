@@ -1,0 +1,146 @@
+{
+  "event": "predicted polygon matches a SpaceNet reference at IoU>=0.5 (Hungarian one-to-one)",
+  "n_polygons": 3307,
+  "n_correct": 733,
+  "n_spatial_groups": 8,
+  "spearman_raw_confidence_vs_best_iou": {
+    "rho": 0.5756,
+    "p": 4.026998727476774e-291
+  },
+  "calibration_out_of_fold": {
+    "raw": {
+      "mean_score": 0.7487,
+      "auroc_correct_vs_incorrect": 0.7581,
+      "ece_10bin": 0.5271,
+      "brier": 0.4286,
+      "avg_precision_finding_errors_lowest_first": 0.9188
+    },
+    "temp": {
+      "mean_score": 0.5061,
+      "auroc_correct_vs_incorrect": 0.758,
+      "ece_10bin": 0.2845,
+      "brier": 0.2523,
+      "avg_precision_finding_errors_lowest_first": 0.9188
+    },
+    "platt": {
+      "mean_score": 0.2268,
+      "auroc_correct_vs_incorrect": 0.7427,
+      "ece_10bin": 0.0267,
+      "brier": 0.1502,
+      "avg_precision_finding_errors_lowest_first": 0.9131
+    },
+    "isotonic": {
+      "mean_score": 0.2274,
+      "auroc_correct_vs_incorrect": 0.7314,
+      "ece_10bin": 0.0341,
+      "brier": 0.1495,
+      "avg_precision_finding_errors_lowest_first": 0.9074
+    },
+    "features": {
+      "mean_score": 0.2251,
+      "auroc_correct_vs_incorrect": 0.776,
+      "ece_10bin": 0.0217,
+      "brier": 0.1427,
+      "avg_precision_finding_errors_lowest_first": 0.9232
+    }
+  },
+  "temperature_per_fold": [
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0
+  ],
+  "feature_model_standardised_coefficients": {
+    "confidence": 0.831,
+    "log_area": 0.32,
+    "n_vertices": -0.408,
+    "prob_std": 0.218,
+    "prob_min": 0.054,
+    "prob_p10": 0.225,
+    "frac_prob_gt_0_9": -0.041,
+    "boundary_mean": -0.372,
+    "distance_max": -0.104,
+    "distance_mean": -0.076,
+    "log_px": 0.482
+  },
+  "auroc_gain_features_minus_raw": {
+    "point": 0.0179,
+    "bootstrap_95ci_over_spatial_groups": [
+      -0.0078,
+      0.0396
+    ]
+  },
+  "review": {
+    "n_predictions": 3307,
+    "n_errors": 2574,
+    "error_rate": 0.7783,
+    "budgets": {
+      "100": {
+        "random (mean of 1000 shuffles)": 77.8,
+        "lowest raw confidence first": 100.0,
+        "lowest isotonic-calibrated first": 100.0,
+        "lowest feature-model score first": 100.0,
+        "oracle (all errors first)": 100.0,
+        "random_95pct_range": [
+          69.0,
+          86.0
+        ]
+      },
+      "250": {
+        "random (mean of 1000 shuffles)": 194.6,
+        "lowest raw confidence first": 250.0,
+        "lowest isotonic-calibrated first": 249.0,
+        "lowest feature-model score first": 250.0,
+        "oracle (all errors first)": 250.0,
+        "random_95pct_range": [
+          181.0,
+          207.02499999999998
+        ]
+      },
+      "500": {
+        "random (mean of 1000 shuffles)": 388.6,
+        "lowest raw confidence first": 498.0,
+        "lowest isotonic-calibrated first": 497.0,
+        "lowest feature-model score first": 491.0,
+        "oracle (all errors first)": 500.0,
+        "random_95pct_range": [
+          371.0,
+          406.0
+        ]
+      },
+      "1000": {
+        "random (mean of 1000 shuffles)": 777.6,
+        "lowest raw confidence first": 955.0,
+        "lowest isotonic-calibrated first": 949.0,
+        "lowest feature-model score first": 956.0,
+        "oracle (all errors first)": 1000.0,
+        "random_95pct_range": [
+          755.0,
+          799.0
+        ]
+      }
+    },
+    "fraction_correct_among_highest_scored": {
+      "raw": {
+        "top_100": 0.78,
+        "top_250": 0.6,
+        "top_500": 0.498
+      },
+      "isotonic": {
+        "top_100": 0.74,
+        "top_250": 0.528,
+        "top_500": 0.424
+      },
+      "features": {
+        "top_100": 0.74,
+        "top_250": 0.636,
+        "top_500": 0.536
+      }
+    },
+    "fraction_correct_overall": 0.2217
+  }
+}

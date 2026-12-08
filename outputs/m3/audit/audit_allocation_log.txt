@@ -1,0 +1,15 @@
+HOT correct project 10655_Tajikistan: quota 3, available>=quota True
+HOT correct project 14859_Japan: quota 3, available>=quota True
+HOT correct project 17127_Eswatini: quota 3, available>=quota True
+HOT correct project 18622_Philippines: quota 2, available>=quota True
+HOT correct project 29145_Peru: quota 2, available>=quota True
+HOT fragment_or_merge project 10655_Tajikistan: quota 3, available>=quota True
+HOT fragment_or_merge project 14859_Japan: quota 2, available>=quota True
+HOT fragment_or_merge project 17127_Eswatini: quota 3, available>=quota True
+HOT fragment_or_merge project 18622_Philippines: quota 2, available>=quota True
+HOT fragment_or_merge project 29145_Peru: quota 3, available>=quota True
+HOT background project 10655_Tajikistan: quota 2, available>=quota True
+HOT background project 14859_Japan: quota 3, available>=quota True
+HOT background project 17127_Eswatini: quota 3, available>=quota True
+HOT background project 18622_Philippines: quota 3, available>=quota True
+HOT background project 29145_Peru: quota 3, available>=quota True

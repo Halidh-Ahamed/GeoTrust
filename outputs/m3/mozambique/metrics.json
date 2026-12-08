@@ -1,0 +1,43 @@
+{
+  "region": "mozambique",
+  "n_units": 8,
+  "n_reference": 835,
+  "n_predictions": 966,
+  "n_usable_for_calibration": 958,
+  "n_excluded_no_instance_stats": 8,
+  "object_level": {
+    "iou_0.3": {
+      "tp": 628,
+      "fp": 338,
+      "fn": 207,
+      "precision": 0.6501,
+      "recall": 0.7521,
+      "f1": 0.6974
+    },
+    "iou_0.5": {
+      "tp": 506,
+      "fp": 460,
+      "fn": 329,
+      "precision": 0.5238,
+      "recall": 0.606,
+      "f1": 0.5619
+    },
+    "iou_0.75": {
+      "tp": 201,
+      "fp": 765,
+      "fn": 634,
+      "precision": 0.2081,
+      "recall": 0.2407,
+      "f1": 0.2232
+    }
+  },
+  "mean_iou_of_matched_at_0.5": 0.7101,
+  "pixel_iou": 0.7408,
+  "category_counts": {
+    "correct": 506,
+    "fragment": 256,
+    "background": 153,
+    "ambiguous": 33,
+    "merge": 18
+  }
+}

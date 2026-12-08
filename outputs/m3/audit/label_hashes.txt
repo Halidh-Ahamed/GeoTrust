@@ -1,0 +1,1 @@
+# SHA-256 of each returned label file, recorded BEFORE the key is joined (Amendment 01 §7a)

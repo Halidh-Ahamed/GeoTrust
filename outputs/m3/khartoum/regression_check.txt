@@ -1,0 +1,16 @@
+M2 rows 3333 M3 rows 3333
+matched pred_ids 3333
+max |diff| confidence: 0
+max |diff| area_m2: 0
+max |diff| best_iou: 0
+max |diff| frac_inside_ref: 0
+max |diff| prob_mean: 0
+max |diff| boundary_mean: 0
+max |diff| distance_max: 0
+tp_iou30 identical: True
+tp_iou50 identical: True
+tp_iou75 identical: True
+duplicate identical: True
+no_overlap identical: True
+raw AUROC 0.7581 n usable 3307
+REGRESSION CHECK: PASS

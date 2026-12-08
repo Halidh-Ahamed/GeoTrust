@@ -1,0 +1,23 @@
+=== fewshot ===
+K -> P EW EW0 done
+K -> P EW EW1 done
+K -> P EW EW2 done
+K -> P NS NS0 done
+K -> P NS NS1 done
+K -> P NS NS2 done
+P -> K EW EW0 done
+P -> K EW EW1 done
+P -> K EW EW2 done
+P -> K NS NS0 done
+P -> K NS NS1 done
+P -> K NS NS2 done
+K -> H original part0 done
+K -> H original part1 done
+K -> H original part2 done
+K -> H original part3 done
+K -> H original part4 done
+P -> H original part0 done
+P -> H original part1 done
+P -> H original part2 done
+P -> H original part3 done
+P -> H original part4 done

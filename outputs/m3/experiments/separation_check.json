@@ -1,0 +1,421 @@
+{
+  "amendment": "notes/m3_amendment_01.md",
+  "reads_outcomes": false,
+  "K": {
+    "n_cells": 42,
+    "n_polygons": 3307,
+    "schemes": {
+      "EW": {
+        "units": [
+          {
+            "unit": "EW0",
+            "eval_cells": 15,
+            "pool_cells": 23,
+            "buffer_cells": 4,
+            "eval_polygons": 1155,
+            "pool_polygons": 1886,
+            "buffer_polygons": 266,
+            "separation_verified": true,
+            "few_shot_feasible_n": [
+              25,
+              50,
+              100,
+              200
+            ]
+          },
+          {
+            "unit": "EW1",
+            "eval_cells": 15,
+            "pool_cells": 15,
+            "buffer_cells": 12,
+            "eval_polygons": 1069,
+            "pool_polygons": 905,
+            "buffer_polygons": 1333,
+            "separation_verified": true,
+            "few_shot_feasible_n": [
+              25,
+              50,
+              100,
+              200
+            ]
+          },
+          {
+            "unit": "EW2",
+            "eval_cells": 12,
+            "pool_cells": 22,
+            "buffer_cells": 8,
+            "eval_polygons": 1083,
+            "pool_polygons": 1935,
+            "buffer_polygons": 289,
+            "separation_verified": true,
+            "few_shot_feasible_n": [
+              25,
+              50,
+              100,
+              200
+            ]
+          }
+        ],
+        "eval_sets_disjoint": true,
+        "mean_jaccard_eval_sets": 0.0,
+        "eval_strips_cover_all_cells_once": true
+      },
+      "NS": {
+        "units": [
+          {
+            "unit": "NS0",
+            "eval_cells": 14,
+            "pool_cells": 27,
+            "buffer_cells": 1,
+            "eval_polygons": 1174,
+            "pool_polygons": 2128,
+            "buffer_polygons": 5,
+            "separation_verified": true,
+            "few_shot_feasible_n": [
+              25,
+              50,
+              100,
+              200
+            ]
+          },
+          {
+            "unit": "NS1",
+            "eval_cells": 12,
+            "pool_cells": 22,
+            "buffer_cells": 8,
+            "eval_polygons": 1187,
+            "pool_polygons": 1566,
+            "buffer_polygons": 554,
+            "separation_verified": true,
+            "few_shot_feasible_n": [
+              25,
+              50,
+              100,
+              200
+            ]
+          },
+          {
+            "unit": "NS2",
+            "eval_cells": 16,
+            "pool_cells": 22,
+            "buffer_cells": 4,
+            "eval_polygons": 946,
+            "pool_polygons": 1567,
+            "buffer_polygons": 794,
+            "separation_verified": true,
+            "few_shot_feasible_n": [
+              25,
+              50,
+              100,
+              200
+            ]
+          }
+        ],
+        "eval_sets_disjoint": true,
+        "mean_jaccard_eval_sets": 0.0,
+        "eval_strips_cover_all_cells_once": true
+      }
+    }
+  },
+  "P": {
+    "n_cells": 48,
+    "n_polygons": 2187,
+    "schemes": {
+      "EW": {
+        "units": [
+          {
+            "unit": "EW0",
+            "eval_cells": 11,
+            "pool_cells": 29,
+            "buffer_cells": 8,
+            "eval_polygons": 853,
+            "pool_polygons": 833,
+            "buffer_polygons": 501,
+            "separation_verified": true,
+            "few_shot_feasible_n": [
+              25,
+              50,
+              100,
+              200
+            ]
+          },
+          {
+            "unit": "EW1",
+            "eval_cells": 8,
+            "pool_cells": 24,
+            "buffer_cells": 16,
+            "eval_polygons": 660,
+            "pool_polygons": 587,
+            "buffer_polygons": 940,
+            "separation_verified": true,
+            "few_shot_feasible_n": [
+              25,
+              50,
+              100,
+              200
+            ]
+          },
+          {
+            "unit": "EW2",
+            "eval_cells": 29,
+            "pool_cells": 8,
+            "buffer_cells": 11,
+            "eval_polygons": 674,
+            "pool_polygons": 435,
+            "buffer_polygons": 1078,
+            "separation_verified": true,
+            "few_shot_feasible_n": [
+              25,
+              50,
+              100,
+              200
+            ]
+          }
+        ],
+        "eval_sets_disjoint": true,
+        "mean_jaccard_eval_sets": 0.0,
+        "eval_strips_cover_all_cells_once": true
+      },
+      "NS": {
+        "units": [
+          {
+            "unit": "NS0",
+            "eval_cells": 12,
+            "pool_cells": 29,
+            "buffer_cells": 7,
+            "eval_polygons": 862,
+            "pool_polygons": 802,
+            "buffer_polygons": 523,
+            "separation_verified": true,
+            "few_shot_feasible_n": [
+              25,
+              50,
+              100,
+              200
+            ]
+          },
+          {
+            "unit": "NS1",
+            "eval_cells": 9,
+            "pool_cells": 27,
+            "buffer_cells": 12,
+            "eval_polygons": 632,
+            "pool_polygons": 536,
+            "buffer_polygons": 1019,
+            "separation_verified": true,
+            "few_shot_feasible_n": [
+              25,
+              50,
+              100,
+              200
+            ]
+          },
+          {
+            "unit": "NS2",
+            "eval_cells": 27,
+            "pool_cells": 13,
+            "buffer_cells": 8,
+            "eval_polygons": 693,
+            "pool_polygons": 1060,
+            "buffer_polygons": 434,
+            "separation_verified": true,
+            "few_shot_feasible_n": [
+              25,
+              50,
+              100,
+              200
+            ]
+          }
+        ],
+        "eval_sets_disjoint": true,
+        "mean_jaccard_eval_sets": 0.0,
+        "eval_strips_cover_all_cells_once": true
+      }
+    }
+  },
+  "H": {
+    "n_cells": 33,
+    "n_polygons": 2805,
+    "schemes": {
+      "original": {
+        "units": [
+          {
+            "unit": "part0",
+            "eval_cells": 17,
+            "pool_cells": 16,
+            "buffer_cells": 0,
+            "eval_polygons": 1557,
+            "pool_polygons": 1248,
+            "buffer_polygons": 0,
+            "separation_verified": true,
+            "few_shot_feasible_n": [
+              25,
+              50,
+              100,
+              200
+            ]
+          },
+          {
+            "unit": "part1",
+            "eval_cells": 17,
+            "pool_cells": 16,
+            "buffer_cells": 0,
+            "eval_polygons": 1700,
+            "pool_polygons": 1105,
+            "buffer_polygons": 0,
+            "separation_verified": true,
+            "few_shot_feasible_n": [
+              25,
+              50,
+              100,
+              200
+            ]
+          },
+          {
+            "unit": "part2",
+            "eval_cells": 17,
+            "pool_cells": 16,
+            "buffer_cells": 0,
+            "eval_polygons": 1817,
+            "pool_polygons": 988,
+            "buffer_polygons": 0,
+            "separation_verified": true,
+            "few_shot_feasible_n": [
+              25,
+              50,
+              100,
+              200
+            ]
+          },
+          {
+            "unit": "part3",
+            "eval_cells": 17,
+            "pool_cells": 16,
+            "buffer_cells": 0,
+            "eval_polygons": 1489,
+            "pool_polygons": 1316,
+            "buffer_polygons": 0,
+            "separation_verified": true,
+            "few_shot_feasible_n": [
+              25,
+              50,
+              100,
+              200
+            ]
+          },
+          {
+            "unit": "part4",
+            "eval_cells": 17,
+            "pool_cells": 16,
+            "buffer_cells": 0,
+            "eval_polygons": 1491,
+            "pool_polygons": 1314,
+            "buffer_polygons": 0,
+            "separation_verified": true,
+            "few_shot_feasible_n": [
+              25,
+              50,
+              100,
+              200
+            ]
+          }
+        ],
+        "eval_sets_disjoint": false,
+        "mean_jaccard_eval_sets": 0.354
+      }
+    }
+  },
+  "M": {
+    "n_cells": 8,
+    "n_polygons": 958,
+    "schemes": {
+      "original": {
+        "units": [
+          {
+            "unit": "part0",
+            "eval_cells": 4,
+            "pool_cells": 4,
+            "buffer_cells": 0,
+            "eval_polygons": 399,
+            "pool_polygons": 559,
+            "buffer_polygons": 0,
+            "separation_verified": true,
+            "few_shot_feasible_n": [
+              25,
+              50,
+              100,
+              200
+            ]
+          },
+          {
+            "unit": "part1",
+            "eval_cells": 4,
+            "pool_cells": 4,
+            "buffer_cells": 0,
+            "eval_polygons": 544,
+            "pool_polygons": 414,
+            "buffer_polygons": 0,
+            "separation_verified": true,
+            "few_shot_feasible_n": [
+              25,
+              50,
+              100,
+              200
+            ]
+          },
+          {
+            "unit": "part2",
+            "eval_cells": 4,
+            "pool_cells": 4,
+            "buffer_cells": 0,
+            "eval_polygons": 391,
+            "pool_polygons": 567,
+            "buffer_polygons": 0,
+            "separation_verified": true,
+            "few_shot_feasible_n": [
+              25,
+              50,
+              100,
+              200
+            ]
+          },
+          {
+            "unit": "part3",
+            "eval_cells": 4,
+            "pool_cells": 4,
+            "buffer_cells": 0,
+            "eval_polygons": 488,
+            "pool_polygons": 470,
+            "buffer_polygons": 0,
+            "separation_verified": true,
+            "few_shot_feasible_n": [
+              25,
+              50,
+              100,
+              200
+            ]
+          },
+          {
+            "unit": "part4",
+            "eval_cells": 4,
+            "pool_cells": 4,
+            "buffer_cells": 0,
+            "eval_polygons": 439,
+            "pool_polygons": 519,
+            "buffer_polygons": 0,
+            "separation_verified": true,
+            "few_shot_feasible_n": [
+              25,
+              50,
+              100,
+              200
+            ]
+          }
+        ],
+        "eval_sets_disjoint": false,
+        "mean_jaccard_eval_sets": 0.291
+      }
+    }
+  },
+  "all_separation_checks_pass": true
+}

@@ -1,0 +1,4 @@
+tp_iou30 done
+tp_iou50 done
+tp_iou75 done
+written <PROJECT_ROOT>/outputs/m3/experiments/supplementary.json regions: {'K': 'khartoum', 'P': 'paris', 'H': 'hot', 'M': 'mozambique'}
