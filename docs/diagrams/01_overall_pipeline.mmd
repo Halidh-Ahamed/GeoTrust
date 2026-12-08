@@ -1,0 +1,22 @@
+flowchart TB
+    subgraph DATA["Evaluation data (not in git)"]
+        K["Khartoum<br/>SpaceNet AOI_5<br/>60 chips"]
+        P["Paris<br/>SpaceNet AOI_3<br/>100 chips"]
+        H["HOT clean five<br/>fAIr test split<br/>5 projects"]
+        M["Mozambique<br/>HOT project 18515<br/>sensitivity only"]
+    end
+    MODEL["fAIr dinov3s-buildings<br/>ONNX, CPU, catalogue defaults<br/>(unchanged)"]
+    DATA --> MODEL
+    MODEL --> POLY["Predicted building polygons<br/>+ per-polygon confidence<br/>+ 10 geometry/probability features"]
+    POLY --> MATCH["Match to reference outlines<br/>Hungarian, IoU ≥ 0.5<br/>→ correct / incorrect<br/>→ error category"]
+    MATCH --> SPLIT["Spatial split<br/>(Amendment 01)<br/>strips / blocks + buffer"]
+    SPLIT --> CAL["Calibrators<br/>raw · Platt · isotonic ·<br/>temperature · 11-feature LR"]
+    CAL --> EVAL["Evaluation<br/>ECE · Brier · AUROC<br/>cluster bootstrap"]
+    EVAL --> E1["E1 within-region"]
+    EVAL --> E2["E2 cross-region transfer"]
+    EVAL --> E3["E3 few-shot"]
+    EVAL --> E4["E4 review order (simulated)"]
+    MATCH --> E5["E5 error categories"]
+    E5 --> AUD["Human audit<br/>120 crops, single rater"]
+    PRE["Pre-registration (frozen)<br/>+ Amendment 01 (frozen)"] -. fixes criteria P1–P5, S1–S4 .-> EVAL
+    PRE -. fixes protocol .-> AUD

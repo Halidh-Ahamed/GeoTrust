@@ -1,0 +1,12 @@
+flowchart LR
+    Q["All predicted polygons<br/>in the destination region"] --> ORD{"Order the review queue by"}
+    ORD --> R1["lowest raw confidence first"]
+    ORD --> R2["lowest Platt score first<br/>(identical order: Platt is monotone, τ = 1)"]
+    ORD --> R3["lowest 11-feature score first"]
+    ORD --> RND["random order (1,000 shuffles)"]
+    ORD --> ORC["oracle (all errors first)"]
+    R1 & R2 & R3 & RND & ORC --> CNT["Count incorrect polygons found<br/>after reviewing 5 %, 10 %, 25 %, 50 %<br/>(using reference labels)"]
+    CNT --> P5["P5: does lowest-confidence-first beat<br/>the random 97.5th percentile?"]
+    CNT --> P4["P4: does the feature model rank errors<br/>better than raw confidence?"]
+    LIM["Simulation on existing labels only.<br/>Not a measure of mapper time or workload.<br/>High-confidence polygons are still reviewed —<br/>nothing is accepted automatically."]
+    LIM -.- CNT

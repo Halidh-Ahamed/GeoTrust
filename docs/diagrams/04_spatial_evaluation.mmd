@@ -1,0 +1,16 @@
+flowchart TB
+    subgraph KP["Khartoum and Paris (Amendment 01)"]
+        CELLS["1 km grid cells"] --> STRIPS["3 balanced strips by polygon count<br/>West→east (primary) · South→north (robustness, never pooled)"]
+        STRIPS --> CF["For each evaluation strip:<br/>calibration pool = cells at Chebyshev distance ≥ 2<br/>from every evaluation cell"]
+        CF --> XF["E1: cross-fitted over the 3 strips<br/>E2/E4: evaluate on all polygons (source data is another city)"]
+    end
+    subgraph HM["HOT and Mozambique (pre-registered)"]
+        BLK["Blocks of 4×4 tiles<br/>(HOT: 33 blocks in 5 projects)"] --> PART["5 random block partitions, same buffer rule"]
+        PART --> P0["Partition 0 = analysis set"]
+        PART --> P14["Partitions 1–4 = few-shot sensitivity only"]
+    end
+    CHECK["Separation check (counts only, before any outcome):<br/>all 22 partitions pass; brute-force distance check agrees"]
+    XF --> CHECK
+    P0 --> CHECK
+    WHY["Why: the pre-registered random-cell split left Paris with<br/>0 calibration polygons. It was replaced by an approved, frozen<br/>amendment before outcomes were computed. Buffer not weakened."]
+    WHY -.- STRIPS

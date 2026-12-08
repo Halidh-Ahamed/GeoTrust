@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use GeoTrust, please cite it as below."
+title: "GeoTrust: Evaluating Cross-Regional Confidence Calibration and Human Review Prioritisation for AI-Assisted Building Mapping"
+type: software
+authors:
+  - given-names: "Halidh Ahamed"
+    family-names: "M"
+version: "m3-complete"
+date-released: "2026-12-08"
+abstract: >-
+  A pre-registered, spatially separated evaluation of whether the per-polygon confidence of HOT fAIr's
+  dinov3s-buildings model is calibrated, whether calibration transfers between Khartoum, Paris and HOT
+  projects, how much local data recalibration needs, whether confidence can order human review, and whether
+  geometric error categories match a human's recommended action (single-rater audit).
+keywords:
+  - calibration
+  - building extraction
+  - humanitarian mapping
+  - OpenStreetMap
+  - spatial cross-validation
+  - human-in-the-loop
+  - fAIr
+references:
+  - type: article
+    title: "SpaceNet: A Remote Sensing Dataset and Challenge Series"
+    authors:
+      - family-names: "Van Etten"
+        given-names: "Adam"
+      - family-names: "Lindenbaum"
+        given-names: "Dave"
+      - family-names: "Bacastow"
+        given-names: "Todd M."
+    year: 2018
+    identifiers:
+      - type: other
+        value: "arXiv:1807.01232"

@@ -4,7 +4,7 @@ Everything runs on a laptop CPU. The tested machine was a MacBook Air M4 (16 GB,
 
 ## Option A: verify the stored results (about 10–15 min)
 
-Needs steps 1, 4 and 5 below. The data and model are only needed for the optional model-hash check and the label-offset diagnostic, so run step 3 too if you can.
+Needs only step 1 below (the Python environment). The per-polygon tables it starts from are in git. The model (step 3) is optional: if present, its hash is checked too. The HOT label-offset diagnostic needs the HOT data (step 4) and is skipped without it.
 
 ```bash
 bash scripts/reproduce_m3.sh verify
@@ -86,7 +86,7 @@ The preserved labels (`labels_R1_original.csv`, read-only, SHA-256 `16c47daa…d
 
 The audit crops were drawn once with seed 42, and `scripts/m3_audit_sheet.py` must **not** be re-run, because that would regenerate them.
 
-1. **Rater labels the crops.** The rater opens `outputs/m3/audit/LABEL_HERE.html`, labels the 120 crops (keys 1–4) and saves `labels_R1.csv`.
+1. **Rater labels the crops.** The rater opens `outputs/m3/audit/LABEL_HERE.html` (not in git; rebuild it from the crops with `scripts/m3_audit_labeler.py`), labels the 120 crops (keys 1–4) and saves `labels_R1.csv`.
 2. **Finish script runs.** `scripts/m3_audit_finish.py`:
    - Validates the file.
    - Stores a read-only copy of the original and records its SHA-256 in `label_hashes.txt`. Only then does it open `audit_key.csv`.
@@ -96,3 +96,11 @@ The audit crops were drawn once with seed 42, and `scripts/m3_audit_sheet.py` mu
 ```bash
 .venv/bin/python scripts/m3_audit_finish.py             # finds labels_R1.csv in outputs/m3/audit/ or ~/Downloads/
 ```
+
+## Documentation figures
+
+```bash
+.venv/bin/python scripts/make_docs_figures.py   # writes docs/figures/fig1…fig8 from the stored results
+```
+
+These figures are drawn from the stored result files and per-polygon tables only; they add no analysis.

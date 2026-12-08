@@ -1,0 +1,20 @@
+flowchart TB
+    IMG["Image chip / HOT tile mosaic<br/>(16-bit SpaceNet → 8-bit by per-band 2–98 % stretch)"]
+    NORM["Normalise with HOT_MEAN / HOT_STD"]
+    SW["Sliding-window ONNX inference<br/>stride 256 (dinov3_hot.serve)"]
+    subgraph NET["dinov3s_buildings.onnx (single file)"]
+        ENC["DINOv3 ViT-S/16 encoder<br/>LVD-1689M pretraining, frozen"]
+        DEC["UperNet-style decoder<br/>(HOT-trained)"]
+        ENC --> DEC
+        DEC --> HM["mask probability"]
+        DEC --> HB["boundary map"]
+        DEC --> HD["distance map"]
+    end
+    IMG --> NORM --> SW --> NET
+    HM & HB & HD --> WS["Instance separation<br/>watershed on distance (h-maxima 0.2,<br/>seed min distance 6, threshold 0.4371)"]
+    WS --> VEC["Vectorise + simplify + regularise<br/>(Douglas–Peucker / minimum bounding rectangle,<br/>min area 2.65 m²)"]
+    VEC --> OUT["Polygon + confidence = mean mask probability<br/>inside the instance"]
+    WS --> ST["Per-instance statistics<br/>prob std / min / p10 / share > 0.9,<br/>boundary mean, distance max / mean, size"]
+    ST --> OUT
+    NOTE["Upstream code is imported from a local clone at run time.<br/>Nothing in the HOT repositories is modified or copied."]
+    NOTE -.- SW

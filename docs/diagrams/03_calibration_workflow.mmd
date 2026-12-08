@@ -1,0 +1,20 @@
+flowchart TB
+    SRC["Source region polygons<br/>(confidence, features, correct?)"]
+    DST["Destination region polygons"]
+    subgraph FIT["Fit on source labels only"]
+        PL["Platt: logistic regression on logit(confidence)"]
+        ISO["Isotonic regression on confidence"]
+        TS["Temperature scaling (no bias term)"]
+        FLR["11-feature logistic regression"]
+    end
+    SRC --> FIT
+    FIT --> APPLY["Apply to destination polygons"]
+    DST --> APPLY
+    APPLY --> MET["Metrics on destination evaluation set"]
+    MET --> CALQ["Calibration: ECE (10 equal-width bins, primary),<br/>equal-mass ECE, Brier + reliability term"]
+    MET --> RANKQ["Ranking: AUROC for correct vs incorrect"]
+    CALQ & RANKQ --> BOOT["95 % cluster bootstrap over spatial units<br/>(2,000 resamples, seed 0; HOT stratified by project)"]
+    LOCAL["Local reference: Platt fitted on spatially separated<br/>destination data (cross-fitted over strips)"] --> MET
+    FS["Few-shot: source Platt + local intercept,<br/>or local Platt, on n = 25…200 local polygons"] --> MET
+    WARN["Monotone maps (Platt, temperature) cannot change ranking.<br/>Calibration ≠ ranking: reported separately."]
+    WARN -.- RANKQ

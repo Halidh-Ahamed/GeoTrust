@@ -1,102 +1,178 @@
-# GeoTrust: confidence calibration and review prioritisation for AI-assisted building mapping
+# GeoTrust
 
-GeoTrust is an independent student research project (B.Tech AI & DS, ₹0 budget, one MacBook Air M4). It asks a practical question about AI-assisted humanitarian mapping:
+**Evaluating cross-regional confidence calibration and human review prioritisation for AI-assisted building mapping**
 
-> When the HOT fAIr building model says it is "90 % confident", how often is it right? Can that confidence be corrected, can the correction be moved from one region to another, and can it tell human mappers which predictions to check first?
+GeoTrust is an independent student research project (B.Tech AI & DS; ₹0 budget; one laptop CPU). It tests whether
+the per-polygon confidence of HOT fAIr's public `dinov3s-buildings` building model can be trusted as a probability,
+whether a correction learned in one region carries over to another, and whether confidence can order what human
+mappers check first. The model is used exactly as published: **no training, no changes to HOT/fAIr code, no paid
+services.**
 
-It uses HOT fAIr's public `dinov3s-buildings` model as is. **No model training, no changes to HOT/fAIr code, no paid services.**
+> **Status (2026-12-08):** Milestones 2 and 3 complete, including a single-rater human audit. Not peer reviewed.
+> Paper: [`paper/GeoTrust_research_paper.md`](paper/GeoTrust_research_paper.md) ·
+> Full report: [`REPORT_milestone3.md`](REPORT_milestone3.md)
 
-> **Status (2026-12-08):** Milestones 2 and 3 are complete, including the single-rater human audit. See [`REPORT_milestone3.md`](REPORT_milestone3.md).
+## Research question
 
-## Key findings
+> When fAIr says a predicted building is "80 % confident", is it right about 80 % of the time? If not, can a
+> correction fitted in one region be reused in another, how much local data does it need, and does confidence
+> help decide which predictions a human should review first?
 
-**Milestone 2: Khartoum, 60 SpaceNet chips.**
-- The model's raw confidence is badly over-confident: ECE 0.53.
-- Platt or isotonic recalibration fixes this within the region (ECE about 0.03).
-- Lowest-confidence-first review finds errors faster than random review.
+## Contributions
 
-**Milestone 3: transfer across regions.** Pre-registered; Paris is confirmatory.
+1. A **pre-registered**, spatially separated evaluation of confidence calibration for a humanitarian building
+   mapping model across Khartoum, Paris, five HOT projects and a Mozambique sensitivity region.
+2. A clear separation of **calibration** (do the numbers mean what they say?) from **ranking** (do they order
+   errors usefully?), with evidence that the methods that fix one do not fix the other.
+3. A few-shot analysis that reports uncertainty at each level of a nested spatial design instead of pooling
+   dependent draws.
+4. A blind, hash-before-unblinding **human audit** of geometric error categories (single rater).
+5. Full **negative results**, deviations and a one-command deterministic reproduction.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    D["Public imagery + reference outlines<br/>SpaceNet · HOT/OSM"] --> M["fAIr dinov3s-buildings<br/>(unchanged ONNX, CPU)"]
+    M --> P["Polygons + confidence<br/>+ 10 features"]
+    P --> X["Match to references<br/>IoU ≥ 0.5"]
+    X --> S["Spatially separated<br/>calibration / evaluation"]
+    S --> C["Calibrators<br/>Platt · isotonic · features"]
+    C --> E["ECE · AUROC · review curves<br/>cluster bootstrap"]
+    X --> A["Error categories<br/>→ human audit"]
+```
+
+More diagrams (inference, calibration, spatial design, review, audit): [`docs/diagrams/`](docs/diagrams/README.md).
+Code layout: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
+## Datasets and model
+
+| Region | Source | Predicted polygons | Correct at IoU 0.5 | Role |
+|---|---|---|---|---|
+| Khartoum | SpaceNet 2 AOI_5, 60 chips | 3,307 | 22.2 % | Source / exploratory |
+| Paris | SpaceNet 2 AOI_3, 100 chips | 2,187 | 24.9 % | **Confirmatory** |
+| HOT clean five | fAIr HOT test split (Tajikistan, Peru, Eswatini, Japan, Philippines) | 2,805 | 24.0 % | Exploratory |
+| Mozambique | HOT project 18515 | 958 | 52.5 % | Sensitivity only |
+
+**Model:** fAIr `dinov3s-buildings` — frozen DINOv3 ViT-S/16 encoder (LVD-1689M) + UperNet-style decoder (mask,
+boundary, distance), watershed instance separation; confidence = mean mask probability in the polygon. Catalogue
+default parameters, onnxruntime on CPU.
+
+## Main findings
+
+Pre-registered criteria, Paris, calibration fitted on Khartoum:
 
 | Criterion | Result |
 |---|---|
-| P1: Khartoum's calibration improves Paris | **Pass** (ECE 0.472 → 0.074). Not robust at IoU 0.3. |
-| P2: that transfer is enough on its own | **Fail**. Paris needs local data. |
-| P3: ≤ 100 local labels fix it in every strip | **Fail** ("none" up to 200) |
-| P4: an 11-feature model ranks errors better than raw confidence | **No evidence**. Significantly worse. |
-| P5: lowest-confidence-first finds errors faster than random | **Pass** (simulation only) |
-| S2: error types separable by confidence | Pass (exploratory) |
-| S3: geometric error categories match a human's judgement | **Fail** (single rater). κ 0.44 [0.32, 0.56]. "Correct" is reliable; "background" often isn't. |
-| S4: Mozambique check | Weakens the HOT transfer conclusion |
+| P1: transfer improves calibration | **Pass.** ECE 0.472 → 0.074 (difference −0.398 [−0.447, −0.347]) |
+| P2: transfer is sufficient | **Fail.** Local recalibration reaches 0.031; gap 0.043 > 0.03 |
+| P3: ≤ 100 local labels suffice in every strip | **Fail** ("none" up to 200) |
+| P4: an 11-feature model ranks errors better | **No evidence.** Significantly worse (ΔAUROC −0.023 [−0.036, −0.006]) |
+| P5: lowest-confidence-first beats random review | **Pass** — simulation on reference labels only |
 
-**Unexpected finding.** In one HOT project (Peru), OSM labels are offset from the imagery by at least about 12 m. Pooled HOT calibration hides large per-project miscalibration.
+![Reliability diagram, Paris](docs/figures/fig1_reliability_paris.png)
 
-**What GeoTrust does *not* claim.**
-- That confidence-based review reduces real mapping workload.
-- That any prediction can be accepted without review.
-- That results generalise beyond this model and these four regions.
+- Raw confidence is strongly over-confident everywhere (ECE 0.34–0.53).
+- Platt scaling fixes calibration but **cannot change ranking** (it is monotone); review order is identical.
+- Transfer is direction-dependent (Platt ECE 0.034–0.148 across six directions).
 
-## Repository layout
+All figures with captions: [`docs/figures/`](docs/figures/README.md). Every result and its source file:
+[`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md).
 
-```
-README.md                  this file
-REPRODUCE.md               step-by-step reproduction (verify-only or full)
-REPORT_milestone2.md       Milestone 2 report (frozen)
-REPORT_milestone3.md       Milestone 3 report (cross-region transfer)
-notes/                     plan, pre-registration (frozen + SHA-256), Amendment 01 (frozen + SHA-256),
-                           licence and data-independence checks, phase notes
-src/hcal/                  library: inference wrapper, matching rules, spatial partitions, calibrators, metrics
-scripts/                   download, inference, analysis, audit and reproduction scripts
-tests/                     unit tests (matching rules, metrics, audit pipeline on synthetic data)
-outputs/                   Milestone 2 outputs (top level, frozen) and Milestone 3 outputs (outputs/m3/)
-  m3/experiments/          all result tables (JSON/CSV) and the separation check
-  m3/figures/              reliability diagrams, few-shot curves, review curves, label-offset check
-  m3/audit/                blind audit: crops, labelling page, preserved labels, key, results
-  m3/MANIFEST.sha256       hashes of every result file, checked by scripts/reproduce_m3.sh
-data/, models/, upstream/  downloaded inputs (not redistributed; see REPRODUCE.md)
-```
+## Negative and unexpected findings
 
-## Quick start
+- Transferred calibration is **not sufficient** (P2), and P1 **does not hold at IoU 0.3**.
+- **No sample size up to 200** met the few-shot target in every Paris strip (P3).
+- The feature model **ranked worse** than raw confidence in 5 of 6 directions.
+- On HOT, few-shot recalibration was **worse than no local data**, and good pooled calibration (ECE 0.034)
+  **hides within-project ECE of 0.10–0.35**.
+- One HOT project's (Peru) OSM labels appear **offset from the imagery by ≥ ~12 m** (post hoc diagnostic; not
+  corrected).
+
+## Human audit (single rater)
+
+120 crops (40 per category, 40 per dataset), labelled blind by the author; labels hashed before the answer key was
+read.
+
+- **κ (geometric category → action vs human) = 0.4445, 95 % CI [0.3201, 0.56]**; S3 required ≥ 0.6 → **fail**.
+- "Can't tell": 14 of 120. Worst case: κ 0.374 [0.267, 0.478].
+- "Correct" held up (34 of 37 judgeable accepted); "background" often hid a real, badly outlined building.
+- **There was one rater, so no inter-rater κ exists.**
+
+## What GeoTrust does *not* claim
+
+- That confidence-based review **reduces mapping workload** — review curves are simulations.
+- That **any prediction can be accepted without review** — high confidence, calibrated or not, is not correctness.
+- That results **generalise** beyond this model and these regions.
+
+## Reproduce
 
 ```bash
 bash scripts/reproduce_m3.sh verify
 ```
 
-This checks the frozen-record hashes, runs the tests, re-runs every Milestone 3 analysis from the stored per-polygon tables and checks each result file against `outputs/m3/MANIFEST.sha256`. It takes about 10–15 minutes on a MacBook Air M4. See [`REPRODUCE.md`](REPRODUCE.md) to rebuild everything from the public data.
+Checks the frozen-record hashes, runs 14 unit tests, re-runs every analysis from the committed per-polygon tables
+and compares 30 result files with `outputs/m3/MANIFEST.sha256` (about 12 minutes on an Apple M4). Rebuilding from
+public data (≈ 1 GB download): [`REPRODUCE.md`](REPRODUCE.md).
+
+## Limitations
+
+One model, four regions, few geographic replicates, a single human rater who is also the author, imperfect HOT
+labels, and CIs that treat calibrators as fixed. Full list: [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md).
+Decisions and deviations: [`docs/RESEARCH_DECISIONS.md`](docs/RESEARCH_DECISIONS.md).
 
 ## Research integrity
 
-- **Pre-registration.** `notes/m3_preregistration.md` (SHA-256 `2bfc1e99…0432f0e4`) was frozen before any new data or inference.
-- **Amendment 01.** `notes/m3_amendment_01.md` (SHA-256 `606dc2e5…3f031668f`) changed the spatial partition and was approved and frozen before any outcome analysis. The reason: the pre-registered partition left Paris with 0 calibration polygons. Both files are read-only and checked by the reproduction script.
-- **Confirmatory vs exploratory.** Only P1–P5 (Paris) are confirmatory. Everything else is labelled exploratory or sensitivity.
-- **Human audit.**
-  - It is single-rater: a fallback declared by the project owner because no second rater was available. There is therefore no inter-rater reliability.
-  - The labels are hashed before the answer key is opened, and the original file is kept read-only.
-  - No AI labels any crop.
-- **Recorded deviations.** All deviations, corrections and blindness details are recorded in the reports.
+- Pre-registration `notes/m3_preregistration.md` (SHA-256 `2bfc1e99…0432f0e4`), frozen before new data.
+- Amendment 01 `notes/m3_amendment_01.md` (SHA-256 `606dc2e5…3f031668f`), frozen before any outcome analysis.
+- Only P1–P5 are confirmatory; everything else is exploratory, sensitivity or post hoc, and labelled so.
+- No AI system labelled any audit crop.
 
-## Data, model and licences
+## Licences and data
 
-Not redistributed here. Download instructions are in `REPRODUCE.md`; licence analysis is in `notes/licences_and_independence.md`.
+Datasets and model weights are **not** in this repository; scripts download them.
 
-| Component | Source | Licence | Attribution |
-|---|---|---|---|
-| SpaceNet 2 (Khartoum AOI_5, Paris AOI_3) imagery and labels | https://spacenet.ai/spacenet-buildings-dataset-v2/ | CC BY-SA 4.0 | "SpaceNet Partners". Van Etten, Lindenbaum & Bacastow (2018), arXiv:1807.01232. 16-bit imagery converted to 8-bit by a per-band 2–98 % stretch. |
-| HOT VHR building segmentation (test projects 10655, 29145, 17127, 14859, 18622, 18515) | https://huggingface.co/datasets/hotosm/vhr-building-segmentation | Imagery: OpenAerialMap, CC BY 4.0. Labels: OpenStreetMap, ODbL | "OpenAerialMap contributors"; "© OpenStreetMap contributors" |
-| `dinov3s_buildings.onnx` | https://huggingface.co/kshitijrajsharma/dinov3-hot-buildings | DINOv3 License (Meta) | Copy in `models/DINOv3_LICENSE.md` |
-| fAIr-models / dinov3-hot code | github.com/hotosm/fAIr-models @ `93a233b`, github.com/kshitijrajsharma/dinov3-hot @ `dee030e` | AGPL-3.0 / no licence file | Imported from local clones at run time, never copied into this repository |
+| Component | Licence | Attribution |
+|---|---|---|
+| SpaceNet 2 imagery and labels | CC BY-SA 4.0 | SpaceNet Partners; Van Etten et al. (2018), arXiv:1807.01232 |
+| HOT imagery (OpenAerialMap) | CC BY 4.0 | OpenAerialMap contributors |
+| HOT labels (OpenStreetMap) | ODbL 1.0 | © OpenStreetMap contributors |
+| `dinov3s_buildings.onnx` | DINOv3 License (Meta) | Siméoni et al. (2025), arXiv:2508.10104; text in `models/DINOv3_LICENSE.md` |
+| fAIr-models | AGPL-3.0 | Not copied or imported; only default parameter values reproduced |
+| dinov3-hot | No licence file at `dee030e` | Imported at run time from your own clone; never copied |
 
-**Licence of the project's own code and text:** not yet chosen. This is the project owner's decision.
+Audit crops and two older figures show third-party imagery and keep its licence (CC BY-SA 4.0 / CC BY 4.0).
+**Licence for GeoTrust's own code and text: not yet chosen** (recommendation in
+[`docs/DATA_AND_LICENSING.md`](docs/DATA_AND_LICENSING.md)).
 
-**Shared derivatives:**
-- Figures and crops that show SpaceNet imagery are CC BY-SA 4.0.
-- Crops and figures showing HOT imagery are CC BY 4.0 for the imagery, with OSM labels under ODbL.
-- Model predictions derived from SpaceNet images are safest shared under CC BY-SA 4.0.
+## Repository structure
+
+```
+paper/                     research paper
+docs/                      architecture, methodology, experiments, limitations, licensing, decisions,
+  diagrams/                editable Mermaid diagrams
+  figures/                 publication figures + captions
+REPORT_milestone2.md       Milestone 2 report (Khartoum pilot; frozen)
+REPORT_milestone3.md       Milestone 3 report (cross-region study)
+REPRODUCE.md               reproduction guide
+notes/                     plan, pre-registration and Amendment 01 (frozen, with SHA-256), licence checks
+src/hcal/                  library: inference adapter, matching, spatial design, calibrators, metrics
+scripts/                   download, inference, experiments, audit, figures, reproduce_m3.sh
+tests/                     unit tests
+outputs/                   Milestone 2 outputs (top level) and Milestone 3 outputs (outputs/m3/)
+```
+
+## Citation
+
+See [`CITATION.cff`](CITATION.cff).
+
+```
+Halidh Ahamed M (2026). GeoTrust: Evaluating Cross-Regional Confidence Calibration and Human Review
+Prioritisation for AI-Assisted Building Mapping. Research report and code, version m3-complete.
+```
 
 ## Acknowledgements
 
-- HOT and the fAIr team, for the public model and dataset.
-- SpaceNet Partners.
-- OpenAerialMap and OpenStreetMap contributors.
-- Meta, for DINOv3.
-
-Analysis was carried out with an AI assistant (Claude) under the project owner's direction. All human-judgement steps, including the audit labels, are done by the owner.
+HOT and the fAIr team for the public model and dataset; SpaceNet Partners; OpenAerialMap and OpenStreetMap
+contributors; Meta for DINOv3. Analysis was carried out with an AI assistant (Claude) under the author's direction;
+all human-judgement steps, including the audit labels, were done by the author.

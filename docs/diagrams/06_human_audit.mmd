@@ -1,0 +1,12 @@
+flowchart TB
+    CAT["Geometric error category per polygon<br/>correct · fragment/merge · background"] --> MAP["Mapped to an implied mapper action<br/>accept · edit · delete"]
+    MAP --> SAMP["Stratified sample: 120 crops<br/>40 per action × 40 per dataset (K, P, HOT)"]
+    SAMP --> CROPS["Crops rendered from imagery + predicted outline<br/>Answer key written to audit_key.csv (sealed until the labels were hashed)"]
+    CROPS --> PAGE["Labelling page built from crops only<br/>(cannot reveal the key)"]
+    PAGE --> HUM["Human rater (Halidh) labels each crop<br/>accept / edit / delete / can't tell"]
+    DECL["Single-rater fallback declared<br/>2026-12-08 10:04 UTC (Amendment 01 §7a)<br/>→ no inter-rater κ"] -.- HUM
+    HUM --> HASH["Labels file hashed (SHA-256) and stored read-only<br/>BEFORE the answer key is read"]
+    HASH --> KEY["Read answer key"]
+    KEY --> KAPPA["Cohen's κ (rule vs rater), can't-tell excluded<br/>+ worst case: can't-tell = disagreement<br/>stratified bootstrap CI"]
+    KAPPA --> S3{"S3: κ ≥ 0.6 and<br/>≤ 20 % can't tell?"}
+    S3 --> RES["Result: κ 0.4445 [0.3201, 0.56], 11.7 % can't tell<br/>→ S3 FAIL"]
