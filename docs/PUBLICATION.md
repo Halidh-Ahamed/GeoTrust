@@ -34,17 +34,19 @@ Nothing has been pushed or published. The push happens only after Halidh's expli
 |---|---|---|
 | Code licence | MIT, only for our original code | Applied (`LICENSE`), after checking no upstream code is copied |
 | Docs/paper licence | CC BY 4.0 where legally possible | Applied (`LICENSES/CC-BY-4.0.txt`, `LICENSING.md`) |
-| Commit e-mail | GitHub noreply address before first push | Needs the exact noreply address; history rewrite prepared |
+| Commit e-mail | GitHub noreply address before first push | Applied: all commits and tags rewritten to the noreply address |
 | Citation name | Given names "Halidh Ahamed", family name "M" | Applied in `CITATION.cff`, paper, `LICENSE`, README |
-| Audit crops | Not public until licence findings are approved | Removed from the tracked files; kept locally; will be absent from rewritten history |
+| Audit crops | Not public until licence findings are approved | Removed from tracking and from every commit; kept locally |
+| Result tables | Keep for reproducibility; no additional licence granted | Applied (`LICENSING.md`); `outputs/khartoum_predictions.geojson` withheld and removed from every commit |
 | Visibility | Public | Prepared |
 
-## History rewrite (to run once the noreply address is known)
+## History rewrite (done, 2026-12-08)
 
-All four commits and both tags are rewritten so that the public history:
-- uses `Halidh Ahamed M <noreply address>` as author, committer and tagger;
-- contains no audit crop image in any commit;
-- contains no local home-directory path in any old log file.
+The history was rewritten so that every commit and tag:
+- uses `Halidh Ahamed M <252462370+Halidh-Ahamed@users.noreply.github.com>` as author, committer and tagger;
+- contains no audit crop image and no `outputs/khartoum_predictions.geojson`;
+- contains no local home-directory path in any log file.
 
-File contents of every commit otherwise stay identical. The original history is kept locally (a git bundle and
-`refs/original-history/*` refs) and is never pushed. Only `main` and the two rewritten tags are pushed.
+File contents otherwise stay identical. The pre-rewrite history is kept only locally (git bundles in `archive/`,
+gitignored, and `refs/original-history/*`), and is never pushed. Push only `main` and the tags `m3-pre-audit` and
+`m3-complete`.
